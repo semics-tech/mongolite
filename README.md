@@ -5,7 +5,9 @@
 [![Codecov](https://codecov.io/gh/semics-tech/mongolite/branch/master/graph/badge.svg)](https://codecov.io/gh/semics-tech/mongolite)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-A MongoDB-like client backed by SQLite. Use a familiar MongoDB API with the simplicity of a local file-based database — no server required.
+**The MongoDB Node driver API, embedded, on top of SQLite.** `insertOne`, `find`, `updateOne`, `aggregate` and change streams against a local SQLite file, an in-memory database, the browser (sql.js) or a Cloudflare Durable Object — no MongoDB server, no `mongod` binary.
+
+Behaviour is checked against **real MongoDB**: the [parity suite](./tests/parity/README.md) runs the same find, projection, sort, query-operator, aggregation and transaction scenarios against MongoLite and MongoDB 7.0 on every pull request and fails if the results differ. What is and isn't supported is listed operator by operator in [COMPATIBILITY.md](./docs/COMPATIBILITY.md).
 
 ## Why MongoLite?
 

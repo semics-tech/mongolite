@@ -2,6 +2,8 @@
 
 MongoLite implements a **subset** of the MongoDB driver API on top of SQLite. This page lists what is supported, what is partial, and what is not, so you can decide before you migrate code. It was checked against the source and by running small pipelines against mongolite 1.4.1 (2026-10-20).
 
+The ✅ rows for find, projection, sort, query operators, aggregation and transactions are also covered by the [parity suite](../tests/parity/README.md), which runs each scenario against both MongoLite and real MongoDB 7.0 in CI (`.github/workflows/parity.yml`) and fails on any difference. Intentional differences are recorded as `knownDivergence` scenarios, so they fail if they quietly stop being true.
+
 Legend: ✅ supported · ⚠️ partial (see note) · ❌ not supported
 
 > **Note:** unknown aggregation stages, `$group` accumulators and expression operators **throw an error** rather than being ignored.

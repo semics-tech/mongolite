@@ -1,0 +1,36 @@
+# MongoLite (@semics-tech/mongolite)
+
+> The MongoDB Node driver API, embedded, on top of SQLite. TypeScript, ESM and CommonJS. Runs against a SQLite file (Node's built-in `node:sqlite`, Node 24.16+ / 26.1+, or `better-sqlite3`), an in-memory database, the browser via sql.js, or a Cloudflare Durable Object's SQLite storage. No MongoDB server or `mongod` binary. Behaviour is checked against real MongoDB 7.0 by a parity suite in CI.
+
+Install: `npm install @semics-tech/mongolite`. The main class is `MongoLite` (not `Mongolite`). Imports: `@semics-tech/mongolite` (Node SQLite file or `':memory:'`), `@semics-tech/mongolite/better-sqlite3`, `@semics-tech/mongolite/cloudflare` (`CloudflareDurableObjectAdapter`).
+
+```ts
+import { MongoLite } from '@semics-tech/mongolite';
+const client = new MongoLite('./app.sqlite'); // or ':memory:'
+const users = client.collection('users');
+await users.insertOne({ name: 'Alice', tags: ['a'] });
+const found = await users.find({ tags: { $elemMatch: { $eq: 'a' } } }).toArray();
+await client.close();
+```
+
+It implements a subset of MongoDB: unknown aggregation stages, accumulators and expression operators throw rather than being ignored. Check docs/COMPATIBILITY.md before assuming an operator exists. Notably unsupported: `$facet`, `$bucket`, `$graphLookup`, `$out`/`$merge`, `$lookup` with `pipeline`/`let`, positional update operators and `arrayFilters`, `$rename`, `$setOnInsert`, `bulkWrite`. Aggregation stages after the first `$match` run in memory.
+
+## Docs
+
+- [README](https://github.com/semics-tech/mongolite/blob/master/README.md): install, quick start, every backend (file, in-memory, better-sqlite3, browser, Durable Objects), comparison with lowdb, NeDB, PouchDB
+- [Compatibility](https://github.com/semics-tech/mongolite/blob/master/docs/COMPATIBILITY.md): every query, update and aggregation operator marked supported, partial or unsupported
+- [API reference](https://github.com/semics-tech/mongolite/blob/master/docs/API.md): collection, cursor, session and client methods
+- [Cloudflare Durable Objects](https://github.com/semics-tech/mongolite/blob/master/docs/CLOUDFLARE.md): adapter setup, `blockConcurrencyWhile`, emulated transactions
+- [Change streams](https://github.com/semics-tech/mongolite/blob/master/docs/CHANGE_STREAMS.md): `collection.watch()`, local in-process events
+- [Sync to MongoDB](https://github.com/semics-tech/mongolite/blob/master/docs/SYNC.md): replicate local writes to a remote MongoDB or HTTP endpoint, offline-safe
+
+## Testing and correctness
+
+- [Parity suite](https://github.com/semics-tech/mongolite/blob/master/tests/parity/README.md): the same scenarios run against MongoLite and real MongoDB, results must match
+
+## Optional
+
+- [Query debugger](https://github.com/semics-tech/mongolite/blob/master/docs/DEBUGGER.md): see the SQL a MongoDB query becomes
+- [CLI](https://github.com/semics-tech/mongolite/blob/master/docs/CLI.md): browse a MongoLite database from the terminal
+- [Benchmarks](https://github.com/semics-tech/mongolite/blob/master/docs/BENCHMARKS.md)
+- [Examples](https://github.com/semics-tech/mongolite/tree/master/examples)
