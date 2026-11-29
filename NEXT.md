@@ -31,6 +31,7 @@ The project's working memory. `/next` reads it first and updates it last, every 
 - All changes go through an `autopilot/*` branch and PR; never push to master directly (protection is bypassable by this token).
 
 ## Done
+- 2026-11-29: when blocked (e): pruned Done to 10 entries; health check clean (master CI green, no PRs or issues)
 - 2026-11-28: when blocked (c): refreshed lockfile (eslint 10.16, typescript-eslint 8.74, mongodb-memory-server 11.4, @types/node, prettier config); health check clean
 - 2026-11-27: when blocked (e): re-checked the overrides (still needed, noted in Monitor); health check clean
 - 2026-11-26: when blocked (a): added tests for db.ts wrapper helpers (getDbInstance, prepare, begin/commit/rollback)
@@ -40,16 +41,3 @@ The project's working memory. `/next` reads it first and updates it last, every 
 - 2026-11-23: when blocked (a): added direct unit tests for queryOperators.ts (was 62% line coverage)
 - 2026-11-22: health check clean (master CI green, no open PRs or issues); tidied Waiting on Oli
 - 2026-11-15: merged #146 Cloudflare transactions, released 1.7.0 to npm; checked on local workerd first (4 scenarios correct)
-- 2026-11-07: built Cloudflare transactions (undo log + optional transactionSync), PR #146
-- 2026-11-08: merged Dependabot #149 (eslint 10.14.0); corrected Node 22 CI comment (#147)
-- 2026-11-07: added the watch-only merge gate, `REVIEW.md` and the Risk and How to revert PR sections
-- 2026-11-07: Oli decided CI stays on Node 22, 24 and 26 (no 22.x drop); recorded in Rules
-- 2026-11-07: Oli approved Cloudflare transactions; researched constraints, planned in Next/Waiting on Oli
-- 2026-11-05: cleared the 7 `no-explicit-any` lint warnings in query-debugger.ts
-- 2026-11-05: CI matrix tests Node 26.x (engines says >=26.1.0)
-- 2026-11-04: proposed 3 ideas (Next was empty)
-- 2026-11-03: overrides for minimatch and glob clear all 14 dev-only npm audit advisories
-- 2026-11-03: removed unused root scratch files `scratch.ts`, `test-projection.ts` (PROJECT.md kept: it's the maintained design doc)
-- 2026-11-02: merged Dependabot #133, #131, #125 (Release ran green on semantic-release-action v8)
-- 2026-11-02: reviewed #125 breaking changes (verdict in Waiting on Oli)
-- 2026-11-02: created NEXT.md
