@@ -5,6 +5,7 @@ The project's working memory. `/next` reads it first and updates it last, every 
 ## Now
 
 ## Next
+- Fix `upsert` so the inserted document matches MongoDB (found by marketing on 2026-11-29; should ship before the Show HN on 8 Dec). On 1.7.0, `updateOne({ sku: 'x' }, { $inc: { qty: 3 } }, { upsert: true })` inserts `{ _id }` only, and `updateOne({ sku: 'y' }, { $set: { qty: 3 } }, { upsert: true })` inserts `{ _id, qty: 3 }` without `sku`. MongoDB gives `{ sku: 'x', qty: 3 }` and `{ sku: 'y', qty: 3 }`: equality fields from the filter are copied in, then the update operators are applied. Add parity scenarios for both and update the upsert line in COMPATIBILITY.md.
 
 ## Monitor
 - Cloudflare transactions (1.7.0) not covered by tests: recovery after a real eviction mid-transaction, and concurrent requests during an open transaction.
@@ -17,6 +18,11 @@ The project's working memory. `/next` reads it first and updates it last, every 
 - Dependabot update jobs: `gh run list --workflow "Dependabot Updates" -L 5`
 
 ## Ideas
+- From marketing (STRATEGY.md), for the dev routine to weigh:
+  - README: link the blog (https://mongolite.ai-mee.blog) so Google finds it (0 pages indexed on 2026-11-29), and set the repo's homepage field.
+  - package.json `description` still says "A MongoDB-like client using SQLite as a persistent store, written in TypeScript." Match the README's line ("The MongoDB Node driver API, embedded, on top of SQLite") so npm and search show the same pitch.
+  - A runnable `examples/cloudflare-durable-object/` (wrangler.toml plus a worker). Durable Objects is the niche with almost no competition.
+  - A `MongoClient`-compatible shim (`new MongoClient(uri).db(name).collection(x)`) so `':memory:'` can stand in for mongodb-memory-server (2.86M downloads a week) in unit tests. Marketing will only pitch the test-double angle once this exists.
 
 ## Waiting on Oli
 - Merge gate trial: after about 5 agent PRs plus one deliberately bad test change, Oli decides whether the gate may merge low-risk PRs. It only comments until then. Recommendation: let it merge docs/test/chore-only PRs first, once the trial is done.
