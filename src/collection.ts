@@ -537,30 +537,30 @@ export class MongoLiteCollection<T extends DocumentWithId> {
       if (rest.$set && Object.keys(rest.$set).length === 0) delete rest.$set;
       const jsonData = safeJsonStringify(newDoc, `upsert for document ${newDocId}`);
       const insertSql = `INSERT INTO "${this.name}" (_id, data) VALUES (?, ?)`;
-      try {
-        await this.db.run(insertSql, [newDocId, jsonData]);
-        if (Object.keys(rest).length > 0) {
-          try {
-            await this.updateOne({ _id: newDocId } as Filter<T>, rest as UpdateFilter<T>);
-          } catch (updateError) {
-            // Don't leave a half-built document behind
-            await this.db.run(`DELETE FROM "${this.name}" WHERE _id = ?`, [newDocId]);
-            throw updateError;
+      // Insert the seed and apply the operators as one atomic unit, so no other
+      // connection sees a half-built document.
+      await this.atomic(async (db) => {
+        try {
+          await db.run(insertSql, [newDocId, jsonData]);
+        } catch (insertError) {
+          if ((insertError as NodeJS.ErrnoException).code === 'SQLITE_CONSTRAINT') {
+            console.error(`Error inserting document during upsert in ${this.name}:`, insertError);
+            throw new Error(`Duplicate _id during upsert: ${newDocId}`);
           }
+          throw insertError;
         }
-        return {
-          acknowledged: true,
-          matchedCount: 0,
-          modifiedCount: 0,
-          upsertedId: newDocId,
-        };
-      } catch (error) {
-        if ((error as NodeJS.ErrnoException).code === 'SQLITE_CONSTRAINT') {
-          console.error(`Error inserting document during upsert in ${this.name}:`, error);
-          throw new Error(`Duplicate _id during upsert: ${newDocId}`);
+        if (Object.keys(rest).length > 0) {
+          // Bound to this transaction's adapter so it doesn't wait on the gate we hold
+          const inTxn = new MongoLiteCollection<T>(db, this.name, this.options, true);
+          await inTxn.updateOne({ _id: newDocId } as Filter<T>, rest as UpdateFilter<T>);
         }
-        throw error; // Re-throw other errors
-      }
+      });
+      return {
+        acknowledged: true,
+        matchedCount: 0,
+        modifiedCount: 0,
+        upsertedId: newDocId,
+      };
     }
     if (!rowToUpdate) {
       return { acknowledged: true, matchedCount: 0, modifiedCount: 0, upsertedId: null };
@@ -1252,7 +1252,7 @@ export class MongoLiteCollection<T extends DocumentWithId> {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private setNestedValue(obj: any, path: string, value: any): void {
     const keys = path.split('.');
-    if (keys.some((k) => k === '__proto__' || k === 'constructor' || k === 'prototype')) {
+    if (keys.includes('__proto__')) {
       throw new Error(`Invalid field path: ${path}`);
     }
     let current = obj;
@@ -1262,7 +1262,8 @@ export class MongoLiteCollection<T extends DocumentWithId> {
       const key = keys[i];
 
       // Create nested objects if they don't exist
-      if (current[key] === undefined || current[key] === null) {
+      // Only follow own properties, so `constructor.prototype` can't reach shared prototypes
+      if (!Object.prototype.hasOwnProperty.call(current, key) || current[key] === null) {
         current[key] = {};
       } else if (typeof current[key] !== 'object') {
         // If it's not an object but we need to go deeper, replace it with an object

@@ -87,4 +87,14 @@ describe('updateOne() upsert builds the document like MongoDB', () => {
     );
     assert.strictEqual(({} as Record<string, unknown>).polluted, undefined);
   });
+
+  it('does not pollute Object.prototype through constructor.prototype paths', async () => {
+    const c = client.collection<Stock>('stock');
+    await c.updateOne(
+      { 'constructor.prototype.polluted2': true } as never,
+      { $set: { qty: 1 } },
+      { upsert: true }
+    );
+    assert.strictEqual(({} as Record<string, unknown>).polluted2, undefined);
+  });
 });
