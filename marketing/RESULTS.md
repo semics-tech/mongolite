@@ -33,9 +33,51 @@ Status of each ask after Oli's answers on 29 Nov.
 | 1   | Approve Aimee blog post #980                                       | **Done** 29 Nov via the connector. Aimee scheduled it for **29 Dec 09:00**; bringing it forward is an Aimee app change for Oli                                                                                                    |
 | 2   | Durable Objects community post ([text](./cloudflare-community.md)) | **Done** 29 Nov: [community.cloudflare.com/t/985760](https://community.cloudflare.com/t/mongolite-the-mongodb-driver-api-on-a-durable-objects-sqlite-storage/985760), Developers > Cloudflare Workers, from `semics.technologies` |
 | 3   | awesome-cloudflare PR                                              | **Done** 29 Nov: [zhuima/awesome-cloudflare#313](https://github.com/zhuima/awesome-cloudflare/pull/313), Chinese row, from `semics-tech`                                                                                          |
-| 4a  | Google Search Console for mongolite.ai-mee.blog                    | Oli verifying 29 Nov (token in Aimee, then sitemap.xml). Sitemap live with 4 URLs                                                                                                                                                 |
-| 4b  | New Aimee campaign for MongoLite (current one ends 3 Dec)          | The connector has no campaign tools. Brief saved as a brand fact (repo and npm links, audience, topics). Asked the aimee dev session to add campaign MCP tools; create the campaign once live                                     |
+| 4a  | Google Search Console for mongolite.ai-mee.blog                    | **Done** 29 Nov by Oli: verified, `sitemap.xml` submitted (4 URLs)                                                                                                                                                                |
+| 4b  | New Aimee campaign for MongoLite                                   | **Done** 29 Nov through the new connector tools: [campaign 56](https://ai-mee.uk/app/campaign/56), 29 Nov to 28 Feb, blog weekly, no images, repo and npm links required                                                          |
 | 5   | Show HN ([text](./show-hn.md))                                     | Oli is unsure. Explained in chat; parked until he decides. Not before the upsert fix ships                                                                                                                                        |
+
+## Week 1: first check (Mon 30 Nov 2026)
+
+Only one day of activity since the baseline, so this is a mid-week reading, not a result. The real Week 1 score is next Monday.
+
+**Numbers**
+
+| Metric                         | Value                                                                                             | vs baseline                                   |
+| ------------------------------ | ------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| npm, 23 to 29 Nov (no release) | 30                                                                                                | 36 (normal noise, nothing from marketing yet) |
+| npm daily, 22 to 29 Nov        | 7, 0, 11, 4, 6, 6, 2, 1                                                                           |                                               |
+| Stars / forks / watchers       | 5 / 0 / 0                                                                                         | no change                                     |
+| GitHub views, 14 days          | 51 views, 8 unique                                                                                | 54 / 9                                        |
+| Referrers, 14 days             | Google 2 (2 unique), chatgpt.com 1 (1 unique)                                                     | first ChatGPT referral                        |
+| Cloudflare Community thread    | **not measured**: the forum now serves a bot check to scripts                                     |                                               |
+| zhuima/awesome-cloudflare#313  | open, 0 comments                                                                                  |                                               |
+| Aimee blog in search           | Search Console verified and sitemap submitted 29 Nov. A `site:` search (not Google) shows 0 pages | 0                                             |
+
+**Against the Week 1 targets**
+
+- E1 (blog findable, ≥ 2 pages indexed): in progress. Search Console set up, the 3 published posts now link the repo and npm, and post 651's mismatched title is fixed. Indexing usually takes days to weeks.
+- E2 (≥ 15 unique visitors from Cloudflare referrers, +3 stars): too early. The thread went up on 29 Nov; no referrals from it yet.
+
+**What was done**
+
+- Posted the Durable Objects thread on the Cloudflare Community ([topic 985760](https://community.cloudflare.com/t/mongolite-the-mongodb-driver-api-on-a-durable-objects-sqlite-storage/985760)) from `semics.technologies`.
+- Aimee: blog cadence fortnightly → weekly; campaign 56 created; brand fact added requiring repo and npm links in every post.
+- Edited the 3 published posts through the new `edit_published_post` tool: repo and npm links in each; 651 retitled to "How to use MongoDB query syntax with SQLite backends", with its wrong version (0.8.4), class name and setup code fixed; em dashes removed; the browser-storage claim in 774 corrected.
+- Hourly watcher (`marketing/watch.sh`, local) for thread replies, PR activity, stars, forks and outside issues.
+- The upsert bug fix is in review as #173.
+
+**Misses and problems**
+
+- The watcher's forum check has been failing silently since the thread went up: Cloudflare's bot check blocks scripted requests. It now reports when it's blocked. Replies need checking in the browser, which wasn't connected today.
+- Aimee hasn't drafted a post for campaign 56 yet (queue empty). Post #980 is still scheduled for 29 Dec.
+
+**Next week (1 to 7 Dec)**
+
+1. Check the Cloudflare thread for replies in the browser and answer technical ones.
+2. Show HN: Oli decides by 7 Dec. It needs #173 merged and released first.
+3. If Show HN is a no, bring E5 forward: write `docs/MIGRATING_FROM_NEDB.md` (NeDB → MongoLite side by side) as a docs PR.
+4. Review Aimee's first campaign 56 draft against the brief.
 
 ## Week 0: baseline (29 Nov 2026)
 
