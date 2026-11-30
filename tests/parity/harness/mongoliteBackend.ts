@@ -41,7 +41,7 @@ export function createMongoliteBackend(): ParityBackend {
           return doc ? [doc as unknown as Record<string, unknown>] : [];
         }
         case 'updateOne': {
-          await coll.updateOne(op.filter, op.update);
+          await coll.updateOne(op.filter, op.update, { upsert: op.upsert });
           return [];
         }
         case 'updateMany': {

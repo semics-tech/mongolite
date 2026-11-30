@@ -520,19 +520,34 @@ export class MongoLiteCollection<T extends DocumentWithId> {
     }
     // If no document found and upsert is requested, create a new document
     if (!rowToUpdate && options.upsert) {
-      // Check if _id is a valid ObjectId or provided
-      if (update.$set?._id && !ObjectId.isValid(update.$set._id)) {
+      // Like MongoDB: seed the new document with the filter's equality fields, then
+      // apply the update operators to it ($setOnInsert applies here, and only here).
+      const { $setOnInsert, ...operators } = update as Record<string, any>;
+      const seed = this.upsertSeedFromFilter(filter);
+      const setId = operators.$set?._id ?? $setOnInsert?._id;
+      if (setId !== undefined && !ObjectId.isValid(setId)) {
         throw new Error(`_id must be a valid ObjectId or not provided for upsert in ${this.name}`);
       }
-      // Generate a new _id if not provided
-      // If _id is provided in $set, use it; otherwise, generate a new ObjectId
-      const newDocId = update.$set?._id || new ObjectId().toString();
-      const newDoc = { _id: newDocId, ...update.$set } as T; // Assuming $set is used for upsert
-      // Ensure _id is set
+      const explicitId = setId ?? seed._id;
+      const newDocId = explicitId !== undefined ? String(explicitId) : new ObjectId().toString();
+      const newDoc = { ...seed, _id: newDocId } as Record<string, unknown>;
+      const rest: Record<string, any> = { ...operators };
+      if ($setOnInsert) rest.$set = { ...rest.$set, ...$setOnInsert };
+      if (rest.$set) delete rest.$set._id;
+      if (rest.$set && Object.keys(rest.$set).length === 0) delete rest.$set;
       const jsonData = safeJsonStringify(newDoc, `upsert for document ${newDocId}`);
       const insertSql = `INSERT INTO "${this.name}" (_id, data) VALUES (?, ?)`;
       try {
         await this.db.run(insertSql, [newDocId, jsonData]);
+        if (Object.keys(rest).length > 0) {
+          try {
+            await this.updateOne({ _id: newDocId } as Filter<T>, rest as UpdateFilter<T>);
+          } catch (updateError) {
+            // Don't leave a half-built document behind
+            await this.db.run(`DELETE FROM "${this.name}" WHERE _id = ?`, [newDocId]);
+            throw updateError;
+          }
+        }
         return {
           acknowledged: true,
           matchedCount: 0,
@@ -540,8 +555,8 @@ export class MongoLiteCollection<T extends DocumentWithId> {
           upsertedId: newDocId,
         };
       } catch (error) {
-        console.error(`Error inserting document during upsert in ${this.name}:`, error);
         if ((error as NodeJS.ErrnoException).code === 'SQLITE_CONSTRAINT') {
+          console.error(`Error inserting document during upsert in ${this.name}:`, error);
           throw new Error(`Duplicate _id during upsert: ${newDocId}`);
         }
         throw error; // Re-throw other errors
@@ -1190,6 +1205,35 @@ export class MongoLiteCollection<T extends DocumentWithId> {
       console.error(`Error dropping indexes from collection ${this.name}:`, error);
       throw error;
     }
+  }
+
+  /**
+   * Builds the starting document for an upsert from the filter's equality
+   * conditions (plain values, `$eq`, and those nested in `$and`), as MongoDB does.
+   * @private
+   */
+  private upsertSeedFromFilter(filter: Record<string, any>): Record<string, any> {
+    const seed: Record<string, any> = {};
+    const walk = (f: Record<string, any>) => {
+      for (const [key, value] of Object.entries(f ?? {})) {
+        if (key === '$and' && Array.isArray(value)) {
+          value.forEach(walk);
+        } else if (key.startsWith('$')) {
+          continue;
+        } else if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
+          const keys = Object.keys(value);
+          if (keys.length > 0 && keys.every((k) => k.startsWith('$'))) {
+            if ('$eq' in value) this.setNestedValue(seed, key, value.$eq);
+          } else {
+            this.setNestedValue(seed, key, value);
+          }
+        } else if (!(value instanceof RegExp)) {
+          this.setNestedValue(seed, key, value);
+        }
+      }
+    };
+    walk(filter);
+    return seed;
   }
 
   /**

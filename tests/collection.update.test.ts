@@ -596,10 +596,8 @@ describe('MongoLiteCollection - Update Operations', () => {
       assert.strictEqual(result.acknowledged, true);
       assert.strictEqual(result.matchedCount, 0);
       assert.strictEqual(result.modifiedCount, 0);
-      assert.ok(
-        ObjectId.isValid(result.upsertedId),
-        'upsertedId should be a valid ObjectId string'
-      );
+      // The _id in the filter is used for the new document, as in MongoDB
+      assert.strictEqual(result.upsertedId, 'arrayUpsert');
 
       // Verify arrays were created correctly
       const upsertedDoc = await collection.findOne({ _id: result.upsertedId });
@@ -658,7 +656,7 @@ describe('MongoLiteCollection - Update Operations', () => {
 
       // Verify document was created with auto-generated ID
       const upsertedDoc = await collection.findOne({ _id: result.upsertedId });
-      assert.strictEqual(upsertedDoc?.name, undefined);
+      assert.strictEqual(upsertedDoc?.name, 'autoIdUpsert');
       assert.strictEqual(upsertedDoc?.value, 555);
       assert.strictEqual(upsertedDoc?.auto, true);
     });
@@ -677,10 +675,8 @@ describe('MongoLiteCollection - Update Operations', () => {
       assert.strictEqual(result.acknowledged, true);
       assert.strictEqual(result.matchedCount, 0);
       assert.strictEqual(result.modifiedCount, 0);
-      assert.ok(
-        ObjectId.isValid(result.upsertedId),
-        'upsertedId should be a valid ObjectId string'
-      );
+      // The _id in the filter is used for the new document, as in MongoDB
+      assert.strictEqual(result.upsertedId, 'emptyUpdate');
 
       // Verify document was created with just the _id
       const upsertedDoc = await collection.findOne({ _id: result.upsertedId });
