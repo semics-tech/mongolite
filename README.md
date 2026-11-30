@@ -147,6 +147,7 @@ MongoLite's niche: the MongoDB query API you already know, running anywhere SQLi
 | [API Reference](./docs/API.md)                       | Full API docs: methods, query operators, update operators                           |
 | [MongoDB Compatibility](./docs/COMPATIBILITY.md)     | Supported, partial and unsupported operators, stages and APIs                       |
 | [Migrating from NeDB](./docs/MIGRATING_FROM_NEDB.md) | NeDB to MongoLite, method by method, plus a data migration script                   |
+| [Comparison](./docs/COMPARISON.md)                   | MongoLite against NeDB, Pongo, FerretDB, mongodb-memory-server and lowdb            |
 | [Change Streams](./docs/CHANGE_STREAMS.md)           | Real-time change tracking with `collection.watch()`                                 |
 | [Syncing to MongoDB](./docs/SYNC.md)                 | Replication to an upstream MongoDB, directly or through an HTTP API                 |
 | [JSON Safety](./docs/JSON_SAFETY.md)                 | Document validation and corrupted data recovery                                     |
