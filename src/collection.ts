@@ -1252,6 +1252,9 @@ export class MongoLiteCollection<T extends DocumentWithId> {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private setNestedValue(obj: any, path: string, value: any): void {
     const keys = path.split('.');
+    if (keys.some((k) => k === '__proto__' || k === 'constructor' || k === 'prototype')) {
+      throw new Error(`Invalid field path: ${path}`);
+    }
     let current = obj;
 
     // Navigate to the last parent in the path

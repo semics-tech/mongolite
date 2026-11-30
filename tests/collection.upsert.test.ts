@@ -79,4 +79,12 @@ describe('updateOne() upsert builds the document like MongoDB', () => {
     );
     assert.strictEqual(r.upsertedId, 'abc');
   });
+
+  it('rejects prototype-polluting filter paths', async () => {
+    const c = client.collection<Stock>('stock');
+    await assert.rejects(
+      c.updateOne({ '__proto__.polluted': true } as never, { $set: { qty: 1 } }, { upsert: true })
+    );
+    assert.strictEqual(({} as Record<string, unknown>).polluted, undefined);
+  });
 });
