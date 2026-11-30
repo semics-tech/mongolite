@@ -35,7 +35,7 @@ Status of each ask after Oli's answers on 29 Nov.
 | 3   | awesome-cloudflare PR                                              | **Done** 29 Nov: [zhuima/awesome-cloudflare#313](https://github.com/zhuima/awesome-cloudflare/pull/313), Chinese row, from `semics-tech`                                                                                          |
 | 4a  | Google Search Console for mongolite.ai-mee.blog                    | **Done** 29 Nov by Oli: verified, `sitemap.xml` submitted (4 URLs)                                                                                                                                                                |
 | 4b  | New Aimee campaign for MongoLite                                   | **Done** 29 Nov through the new connector tools: [campaign 56](https://ai-mee.uk/app/campaign/56), 29 Nov to 28 Feb, blog weekly, no images, repo and npm links required                                                          |
-| 5   | Show HN ([text](./show-hn.md))                                     | Oli is unsure. Explained in chat; parked until he decides. Not before the upsert fix ships                                                                                                                                        |
+| 5   | Show HN ([text](./show-hn.md))                                     | **No for now** (Oli, 30 Nov). E5 brought forward instead: `docs/MIGRATING_FROM_NEDB.md`                                                                                                                                           |
 
 ## Week 1: first check (Mon 30 Nov 2026)
 
@@ -75,8 +75,8 @@ Only one day of activity since the baseline, so this is a mid-week reading, not 
 **Next week (1 to 7 Dec)**
 
 1. Check the Cloudflare thread for replies in the browser and answer technical ones.
-2. Show HN: Oli decides by 7 Dec. It needs #173 merged and released first.
-3. If Show HN is a no, bring E5 forward: write `docs/MIGRATING_FROM_NEDB.md` (NeDB → MongoLite side by side) as a docs PR.
+2. Show HN: Oli said no for now (30 Nov). Revisit after #173 ships and the NeDB page is indexed.
+3. E5 done early: `docs/MIGRATING_FROM_NEDB.md` (30 Nov). Cloudflare thread checked by hand on 30 Nov: 0 replies.
 4. Review Aimee's first campaign 56 draft against the brief.
 
 ## Week 0: baseline (29 Nov 2026)
