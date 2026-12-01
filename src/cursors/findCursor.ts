@@ -722,6 +722,12 @@ export class FindCursor<T extends DocumentWithId> {
     for (const key of Object.keys(filter)) {
       const value = filter[key as keyof Filter<T>];
 
+      // Fail loudly instead of ignoring the clause: dropping it would turn the
+      // filter into "match everything", which `deleteMany` would then act on.
+      if (key === '$where') {
+        throw new Error('$where is not supported by MongoLite');
+      }
+
       // Handle logical operators
       if (key === '$and' && filter.$and) {
         const andConditions = filter.$and
