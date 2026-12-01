@@ -7,6 +7,8 @@ The project's working memory. `/next` reads it first and updates it last, every 
 ## Next
 - Fix `upsert` so the inserted document matches MongoDB (found by marketing on 2026-11-29; should ship before the Show HN on 8 Dec). On 1.7.0, `updateOne({ sku: 'x' }, { $inc: { qty: 3 } }, { upsert: true })` inserts `{ _id }` only, and `updateOne({ sku: 'y' }, { $set: { qty: 3 } }, { upsert: true })` inserts `{ _id, qty: 3 }` without `sku`. MongoDB gives `{ sku: 'x', qty: 3 }` and `{ sku: 'y', qty: 3 }`: equality fields from the filter are copied in, then the update operators are applied. Add parity scenarios for both and update the upsert line in COMPATIBILITY.md.
 
+- Issue #176 (found 2026-11-30), still open after the `$where` fix: `$push` with `$slice` is ignored (MongoDB stores the sliced array) and the driver-style `{ projection }` option is ignored by `find`/`findOne`. Each should be supported or throw, with parity tests.
+
 ## Monitor
 - Cloudflare transactions (1.7.0) not covered by tests: recovery after a real eviction mid-transaction, and concurrent requests during an open transaction.
 - Watch-only merge gate (`autopilot-gate.yml`): it comments on `claude/autopilot-*` PRs and never merges. Merging rules are unchanged. Leave its workflow, script and `REVIEW.md` alone.
@@ -28,6 +30,8 @@ The project's working memory. `/next` reads it first and updates it last, every 
 - Merge gate trial: after about 5 agent PRs plus one deliberately bad test change, Oli decides whether the gate may merge low-risk PRs. It only comments until then. Recommendation: let it merge docs/test/chore-only PRs first, once the trial is done.
 
 - Node 22 in CI: the PA (2026-11-23, no new words from Oli) says the Node 22 required check is gone from the ruleset and asks to drop 22.x from ci.yml. That contradicts Oli's 2026-11-07 rule, so left as is. Decision: drop 22.x? Recommendation: yes if the ruleset now requires only 24.x and 26.x, but Oli should say so (also the README's better-sqlite3/Node 22 claim would need a look).
+
+- PR #173 (upsert parity, `fix:`) and the `$where`-throws PR (`fix:`, part of #176): both are releasing, CI green. Decision: merge both for a patch release before the 8 Dec Show HN? Recommendation: yes, #173 first.
 
 ## Rules from Oli
 - 2026-11-15: be more autonomous. Merge PRs myself (feat and releasing ones included) once every real check passes and I've verified them; report after. Overrides the gate's round-limit stop for merging.
