@@ -10,7 +10,7 @@ import type {
 export type ParityOperation<T extends DocumentWithId> =
   | { kind: 'find'; filter?: Filter<T>; projection?: Projection<T>; sort?: SortCriteria<T>; limit?: number; skip?: number }
   | { kind: 'findOne'; filter?: Filter<T>; projection?: Projection<T> }
-  | { kind: 'updateOne'; filter: Filter<T>; update: UpdateFilter<T> }
+  | { kind: 'updateOne'; filter: Filter<T>; update: UpdateFilter<T>; upsert?: boolean }
   | { kind: 'updateMany'; filter: Filter<T>; update: UpdateFilter<T> }
   | { kind: 'aggregate'; pipeline: AggregationPipeline };
 
