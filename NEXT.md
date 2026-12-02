@@ -5,7 +5,7 @@ The project's working memory. `/next` reads it first and updates it last, every 
 ## Now
 
 ## Next
-- Fix `upsert` so the inserted document matches MongoDB (found by marketing on 2026-11-29; should ship before the Show HN on 8 Dec). On 1.7.0, `updateOne({ sku: 'x' }, { $inc: { qty: 3 } }, { upsert: true })` inserts `{ _id }` only, and `updateOne({ sku: 'y' }, { $set: { qty: 3 } }, { upsert: true })` inserts `{ _id, qty: 3 }` without `sku`. MongoDB gives `{ sku: 'x', qty: 3 }` and `{ sku: 'y', qty: 3 }`: equality fields from the filter are copied in, then the update operators are applied. Add parity scenarios for both and update the upsert line in COMPATIBILITY.md.
+(empty; the upsert fix is built, see Waiting on Oli)
 
 ## Monitor
 - Cloudflare transactions (1.7.0) not covered by tests: recovery after a real eviction mid-transaction, and concurrent requests during an open transaction.
@@ -29,6 +29,10 @@ The project's working memory. `/next` reads it first and updates it last, every 
 
 - Node 22 in CI: the PA (2026-11-23, no new words from Oli) says the Node 22 required check is gone from the ruleset and asks to drop 22.x from ci.yml. That contradicts Oli's 2026-11-07 rule, so left as is. Decision: drop 22.x? Recommendation: yes if the ruleset now requires only 24.x and 26.x, but Oli should say so (also the README's better-sqlite3/Node 22 claim would need a look).
 
+- Release the upsert fix (PR #173, `fix:`, CI green): filters' equality fields now seed the inserted doc. Cloud routine can't merge releasing types. Recommendation: merge before the Show HN on 8 Dec.
+- Release `$where` rejection (PR #178, `fix:`): $where used to be silently ignored and now throws. Recommendation: merge after #173; it is a behaviour change, so note it in release notes.
+- Issue #176 leftovers (`$push` `$slice`, `{ projection }`): both change behaviour, so they release. Decision: build them as `feat`/`fix` PRs for you to merge? Recommendation: yes, after #173 and #178.
+
 ## Rules from Oli
 - 2026-11-15: be more autonomous. Merge PRs myself (feat and releasing ones included) once every real check passes and I've verified them; report after. Overrides the gate's round-limit stop for merging.
 - 2026-11-07: every PR body needs filled-in `## Testing`, `## Risk` and `## How to revert` sections. Testing shows the commands you ran and their results, not just "tests pass". Before opening a PR, re-read the whole diff as if someone else wrote it. Keep PRs small. If the gate's reviews ask for changes three times, stop, say why in Waiting on Oli and leave the PR open.
@@ -37,6 +41,7 @@ The project's working memory. `/next` reads it first and updates it last, every 
 - All changes go through an `autopilot/*` branch and PR; never push to master directly (protection is bypassable by this token).
 
 ## Done
+- 2026-12-02: when blocked (e): NEXT.md tidied; #173 and #178 listed as single decisions in Waiting on Oli; health check clean
 - 2026-11-29: when blocked (e): pruned Done to 10 entries; health check clean (master CI green, no PRs or issues)
 - 2026-11-28: when blocked (c): refreshed lockfile (eslint 10.16, typescript-eslint 8.74, mongodb-memory-server 11.4, @types/node, prettier config); health check clean
 - 2026-11-27: when blocked (e): re-checked the overrides (still needed, noted in Monitor); health check clean
