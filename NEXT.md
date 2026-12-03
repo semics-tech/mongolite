@@ -19,8 +19,7 @@ The project's working memory. `/next` reads it first and updates it last, every 
 
 ## Ideas
 - From marketing (STRATEGY.md), for the dev routine to weigh:
-  - README: link the blog (https://mongolite.ai-mee.blog) so Google finds it (0 pages indexed on 2026-11-29), and set the repo's homepage field.
-  - package.json `description` still says "A MongoDB-like client using SQLite as a persistent store, written in TypeScript." Match the README's line ("The MongoDB Node driver API, embedded, on top of SQLite") so npm and search show the same pitch.
+  - Set the repo's homepage field to the blog (needs Oli; repo settings). README now links the blog (2026-12-03).
   - A runnable `examples/cloudflare-durable-object/` (wrangler.toml plus a worker). Durable Objects is the niche with almost no competition.
   - A `MongoClient`-compatible shim (`new MongoClient(uri).db(name).collection(x)`) so `':memory:'` can stand in for mongodb-memory-server (2.86M downloads a week) in unit tests. Marketing will only pitch the test-double angle once this exists.
 
@@ -41,6 +40,7 @@ The project's working memory. `/next` reads it first and updates it last, every 
 - All changes go through an `autopilot/*` branch and PR; never push to master directly (protection is bypassable by this token).
 
 ## Done
+- 2026-12-03: promoted Idea: README Documentation table links the blog (package.json description already matched the README); health check clean
 - 2026-12-02: when blocked (e): NEXT.md tidied; #173 and #178 listed as single decisions in Waiting on Oli; health check clean
 - 2026-11-29: when blocked (e): pruned Done to 10 entries; health check clean (master CI green, no PRs or issues)
 - 2026-11-28: when blocked (c): refreshed lockfile (eslint 10.16, typescript-eslint 8.74, mongodb-memory-server 11.4, @types/node, prettier config); health check clean
