@@ -40,6 +40,7 @@ The project's working memory. `/next` reads it first and updates it last, every 
 - All changes go through an `autopilot/*` branch and PR; never push to master directly (protection is bypassable by this token).
 
 ## Done
+- 2026-12-05: when blocked (b/c): lockfile bump minimatch 11.0.10 fixes new low dev-only advisory; npm audit 0; #173/#178 still wait for Oli
 - 2026-12-04: when blocked (c): lockfile refresh (mongodb 7.10, prettier 3.10.2, cross-spawn 7.0.7 fixes a new critical dev-only advisory); npm audit 0
 - 2026-12-03: promoted Idea: README Documentation table links the blog (package.json description already matched the README); health check clean
 - 2026-12-02: when blocked (e): NEXT.md tidied; #173 and #178 listed as single decisions in Waiting on Oli; health check clean
