@@ -155,6 +155,7 @@ MongoLite's niche: the MongoDB query API you already know, running anywhere SQLi
 | [Query Debugger](./docs/DEBUGGER.md)                 | The older command-driven REPL (`npx @semics-tech/mongolite --repl`)                 |
 | [Benchmarks](./docs/BENCHMARKS.md)                   | Performance benchmarks and storage characteristics                                  |
 | [Cloudflare Durable Objects](./docs/CLOUDFLARE.md)   | Using MongoLite inside a Cloudflare Durable Object                                  |
+| [Blog](https://mongolite.ai-mee.blog)                | Articles and release notes                                                          |
 
 ## Backend Examples
 
