@@ -5,6 +5,7 @@ The project's working memory. `/next` reads it first and updates it last, every 
 ## Now
 
 ## Next
+(empty; the upsert fix is built, see Waiting on Oli)
 
 ## Monitor
 - Cloudflare transactions (1.7.0) not covered by tests: recovery after a real eviction mid-transaction, and concurrent requests during an open transaction.
@@ -18,8 +19,7 @@ The project's working memory. `/next` reads it first and updates it last, every 
 
 ## Ideas
 - From marketing (STRATEGY.md), for the dev routine to weigh:
-  - README: link the blog (https://mongolite.ai-mee.blog) so Google finds it (0 pages indexed on 2026-11-29), and set the repo's homepage field.
-  - package.json `description` still says "A MongoDB-like client using SQLite as a persistent store, written in TypeScript." Match the README's line ("The MongoDB Node driver API, embedded, on top of SQLite") so npm and search show the same pitch.
+  - Set the repo's homepage field to the blog (needs Oli; repo settings). README now links the blog (2026-12-03).
   - A runnable `examples/cloudflare-durable-object/` (wrangler.toml plus a worker). Durable Objects is the niche with almost no competition.
   - A `MongoClient`-compatible shim (`new MongoClient(uri).db(name).collection(x)`) so `':memory:'` can stand in for mongodb-memory-server (2.86M downloads a week) in unit tests. Marketing will only pitch the test-double angle once this exists.
 
@@ -29,6 +29,10 @@ The project's working memory. `/next` reads it first and updates it last, every 
 
 - Node 22 in CI: the PA (2026-11-23, no new words from Oli) says the Node 22 required check is gone from the ruleset and asks to drop 22.x from ci.yml. That contradicts Oli's 2026-11-07 rule, so left as is. Decision: drop 22.x? Recommendation: yes if the ruleset now requires only 24.x and 26.x, but Oli should say so (also the README's better-sqlite3/Node 22 claim would need a look).
 
+- Release the upsert fix (PR #173, `fix:`, CI green): filters' equality fields now seed the inserted doc. Cloud routine can't merge releasing types. Recommendation: merge before the Show HN on 8 Dec.
+- Release `$where` rejection (PR #178, `fix:`): $where used to be silently ignored and now throws. Recommendation: merge after #173; it is a behaviour change, so note it in release notes.
+- Issue #176 leftovers (`$push` `$slice`, `{ projection }`): both change behaviour, so they release. Decision: build them as `feat`/`fix` PRs for you to merge? Recommendation: yes, after #173 and #178.
+
 ## Rules from Oli
 - 2026-11-15: be more autonomous. Merge PRs myself (feat and releasing ones included) once every real check passes and I've verified them; report after. Overrides the gate's round-limit stop for merging.
 - 2026-11-07: every PR body needs filled-in `## Testing`, `## Risk` and `## How to revert` sections. Testing shows the commands you ran and their results, not just "tests pass". Before opening a PR, re-read the whole diff as if someone else wrote it. Keep PRs small. If the gate's reviews ask for changes three times, stop, say why in Waiting on Oli and leave the PR open.
@@ -37,6 +41,10 @@ The project's working memory. `/next` reads it first and updates it last, every 
 - All changes go through an `autopilot/*` branch and PR; never push to master directly (protection is bypassable by this token).
 
 ## Done
+- 2026-12-05: when blocked (b/c): lockfile bump minimatch 11.0.10 fixes new low dev-only advisory; npm audit 0; #173/#178 still wait for Oli
+- 2026-12-04: when blocked (c): lockfile refresh (mongodb 7.10, prettier 3.10.2, cross-spawn 7.0.7 fixes a new critical dev-only advisory); npm audit 0
+- 2026-12-03: promoted Idea: README Documentation table links the blog (package.json description already matched the README); health check clean
+- 2026-12-02: when blocked (e): NEXT.md tidied; #173 and #178 listed as single decisions in Waiting on Oli; health check clean
 - 2026-11-30: upsert now seeds from filter equality fields and applies $inc/$setOnInsert etc. (PR open, parity scenarios added)
 - 2026-11-29: when blocked (e): pruned Done to 10 entries; health check clean (master CI green, no PRs or issues)
 - 2026-11-28: when blocked (c): refreshed lockfile (eslint 10.16, typescript-eslint 8.74, mongodb-memory-server 11.4, @types/node, prettier config); health check clean
