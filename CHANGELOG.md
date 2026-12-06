@@ -1,3 +1,11 @@
+## [1.7.1](https://github.com/semics-tech/mongolite/compare/v1.7.0...v1.7.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* reject $where filters instead of silently ignoring them ([#178](https://github.com/semics-tech/mongolite/issues/178)) ([1a0c42f](https://github.com/semics-tech/mongolite/commit/1a0c42f0efae3fbbb3d849e60c7f4972d7da73c2))
+* upsert seeds the new document from filter equality fields ([#173](https://github.com/semics-tech/mongolite/issues/173)) ([bbb409c](https://github.com/semics-tech/mongolite/commit/bbb409c99ef7e6d189d8ba13cf54b482e4e292e8))
+
 # [1.7.0](https://github.com/semics-tech/mongolite/compare/v1.6.0...v1.7.0) (2026-11-15)
 
 

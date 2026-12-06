@@ -1,6 +1,6 @@
 {
   "name": "@semics-tech/mongolite",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "The MongoDB driver API (find, update, aggregate, change streams) embedded on SQLite, for Node, the browser (sql.js) and Cloudflare Durable Objects. Tested against real MongoDB.",
   "main": "dist/cjs/index.js",
   "type": "module",
