@@ -53,7 +53,7 @@ export function createMongoBackend(uri: string, dbName: string): ParityBackend {
         }
         case 'updateOne': {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          await coll.updateOne(op.filter as any, op.update as any);
+          await coll.updateOne(op.filter as any, op.update as any, { upsert: op.upsert });
           return [];
         }
         case 'updateMany': {

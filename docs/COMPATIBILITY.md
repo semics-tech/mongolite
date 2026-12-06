@@ -62,11 +62,11 @@ A common subset is evaluated in `$project`, `$addFields`, `$group`, `$replaceRoo
 | ---------------------------------------------------------------- | ------ |
 | `$set`, `$unset`, `$inc`, `$mul`, `$min`, `$max`, `$currentDate` | ✅     |
 | `$push` (with `$each`), `$pull`, `$addToSet`, `$pop`             | ✅     |
-| `$rename`, `$setOnInsert`, `$bit`                                | ❌     |
+| `$rename`, `$bit`                                                | ❌     |
 | Positional operators (`$`, `$[]`, `$[<id>]`) and `arrayFilters`  | ❌     |
 | Pipeline-style updates (`update: [ { $set: ... } ]`)             | ❌     |
 
-`upsert` is supported on `updateOne`, but an upserted document is built from `$set` only (other operators, and `$setOnInsert`, are not applied to it).
+`upsert` is supported on `updateOne` and builds the new document like MongoDB: equality fields from the filter (plain values, `$eq`, `$and`, an `_id`) are copied in, then the update operators are applied. `$setOnInsert` is applied on insert only when upserting (it is still unsupported in non-upsert updates).
 
 ## Collection and client API
 
