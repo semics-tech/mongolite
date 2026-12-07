@@ -92,7 +92,7 @@ These work the same way: `$lt`, `$lte`, `$gt`, `$gte`, `$in`, `$nin`, `$ne`, `$e
 
 `Date` values go in and come back as `Date` objects.
 
-**Not supported: `$where`.** Rewrite it as a normal filter, or with `$expr` inside an `aggregate()` `$match`. Don't pass `$where` to MongoLite. It currently ignores the operator rather than throwing, so the query matches more documents than you meant.
+**Not supported: `$where`.** Rewrite it as a normal filter, or with `$expr` inside an `aggregate()` `$match`. From 1.7.1, MongoLite throws an error if a filter contains `$where`. Earlier versions ignored it, so upgrade before you migrate.
 
 ## Updates
 
@@ -100,7 +100,7 @@ These work the same way: `$lt`, `$lte`, `$gt`, `$gte`, `$in`, `$nin`, `$ne`, `$e
 
 **Not supported: `$push` with `$slice`.** It's currently ignored, so the array isn't trimmed. Trim it in a separate step.
 
-Upserts: on MongoLite 1.7.0 a document created by an upsert is built from the `$set` fields only. The fields in your query filter aren't copied in. Put every field you need in `$set`.
+Upserts work as in NeDB from 1.7.1: the equality fields in your filter are copied into the new document, then the update operators are applied. On 1.7.0 only the `$set` fields were used.
 
 ## `_id`
 

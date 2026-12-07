@@ -37,6 +37,60 @@ Status of each ask after Oli's answers on 29 Nov.
 | 4b  | New Aimee campaign for MongoLite                                   | **Done** 29 Nov through the new connector tools: [campaign 56](https://ai-mee.uk/app/campaign/56), 29 Nov to 28 Feb, blog weekly, no images, repo and npm links required                                                          |
 | 5   | Show HN ([text](./show-hn.md))                                     | **No for now** (Oli, 30 Nov). E5 brought forward instead: `docs/MIGRATING_FROM_NEDB.md`                                                                                                                                           |
 
+## Week 2: Mon 7 Dec 2026
+
+**Numbers**
+
+| Metric                               | Value                                                                     | vs week 1                                      |
+| ------------------------------------ | ------------------------------------------------------------------------- | ---------------------------------------------- |
+| npm, 30 Nov to 6 Dec                 | 249, but 1.7.1 was released on 6 Dec (184 that day)                       | not comparable: release week                   |
+| npm, no-release days 30 Nov to 5 Dec | 65 in 6 days (14, 10, 1, 3, 12, 25)                                       | 30 in the 7 days before. Up, but small numbers |
+| Stars / forks / watchers             | 5 / 0 / 0                                                                 | no change                                      |
+| GitHub views, 14 days                | 61 views, 16 unique                                                       | 51 / 8                                         |
+| Referrers, 14 days                   | Google 4 (4 unique), chatgpt.com 1                                        | Google 2 → 4                                   |
+| Cloudflare Community thread          | **not measured** (bot check, HTTP 403). Checked by hand 30 Nov: 0 replies |                                                |
+| Aimee blog in search                 | `site:mongolite.ai-mee.blog` (web search, not Google): 0 pages            | 0                                              |
+| Dependents on GitHub                 | 1 (the repo itself)                                                       | no change                                      |
+
+**List PRs**
+
+| PR                                                                                                     | State                                           |
+| ------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
+| [alantriesagain/awesome-local-first#91](https://github.com/alantriesagain/awesome-local-first/pull/91) | **Merged 3 Dec**: first outside list to list us |
+| [planetopendata/awesome-sqlite#61](https://github.com/planetopendata/awesome-sqlite/pull/61)           | open, 0 comments                                |
+| [zhuima/awesome-cloudflare#313](https://github.com/zhuima/awesome-cloudflare/pull/313)                 | open, 0 comments (since 29 Nov)                 |
+| [irazasyed/awesome-cloudflare#81](https://github.com/irazasyed/awesome-cloudflare/pull/81)             | open, 0 comments                                |
+
+**Against the targets**
+
+- E1 (≥ 2 blog pages indexed): **miss** so far. 0 pages found. The check uses a web search tool, not Google signed out, so Search Console is the better source.
+- E2 (≥ 15 Cloudflare referral uniques, +3 stars): **miss**. No Cloudflare referrals and no new stars. The thread can't be read by script, so replies are unknown.
+- E3 (Show HN): **skipped**. Oli said no for now on 30 Nov.
+- E5 (NeDB page), E6 (comparison page), E7 (awesome-sqlite and local-first lists): **done early**, all on 30 Nov to 2 Dec. Their targets (search rank, referrals) can't be judged for another 2 to 3 weeks.
+- Views doubled in uniques (8 → 16), but referrers show no single source, so it's not attributable to any one experiment.
+
+**What was done**
+
+- `docs/MIGRATING_FROM_NEDB.md` (#175) with a migration script tested against real NeDB files. Updated this week for 1.7.1: upserts now seed from the filter, and `$where` now throws.
+- `docs/COMPARISON.md` (#177) against NeDB, Pongo, FerretDB, mongodb-memory-server and lowdb.
+- Repo About box: description without the em dash, npm homepage, and topics `nedb-alternative`, `sqljs`, `offline-first`, `mongodb-api`, `document-database`.
+- List PRs to awesome-sqlite and awesome-local-first (the latter merged).
+- Found three silent-ignore bugs while writing the NeDB guide (#176). `$where` is fixed in 1.7.1 (#178). `$push` `$slice` and the `{ projection }` option are still open.
+- The upsert fix (#173) shipped in 1.7.1 on 6 Dec, which was the blocker for any launch post.
+
+**Misses and problems**
+
+- Stars haven't moved in two weeks (5). Nothing so far has converted visitors into stars.
+- The forum thread is unmeasurable while Cloudflare's bot check blocks scripts.
+- dev.to, r/node and Stack Overflow need Oli's own accounts, so they're parked. Drafts are in `marketing/`.
+
+**Next week (8 to 14 Dec)**
+
+1. Aimee post 990 (Durable Objects, nested JSON): fix the two npm links that point at GitHub, a wrong update-operator list and two empty image placeholders, then approve, if Oli says yes.
+2. Add a runnable Cloudflare Durable Objects example to `examples/`, the niche with no competitors. Link it from CLOUDFLARE.md and the comparison page.
+3. Ask the dev routine to close the rest of #176 (`$slice`, `{ projection }`) so the guides can drop their warnings.
+4. Keep watching the three open list PRs. If #313 has had no response by 14 Dec, leave it.
+
 ## Week 1: first check (Mon 30 Nov 2026)
 
 Only one day of activity since the baseline, so this is a mid-week reading, not a result. The real Week 1 score is next Monday.
