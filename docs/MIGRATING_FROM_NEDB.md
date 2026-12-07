@@ -98,7 +98,7 @@ These work the same way: `$lt`, `$lte`, `$gt`, `$gte`, `$in`, `$nin`, `$ne`, `$e
 
 `$set`, `$unset`, `$inc`, `$min`, `$max`, `$push` with `$each`, `$addToSet`, `$pop` and `$pull` work as in NeDB. MongoLite adds `$mul` and `$currentDate`.
 
-**Not supported: `$push` with `$slice`.** It's currently ignored, so the array isn't trimmed. Trim it in a separate step.
+`$push` with `$each` and `$slice` trims the array as in MongoDB (a negative `$slice` keeps the last N elements).
 
 Upserts: on MongoLite 1.7.0 a document created by an upsert is built from the `$set` fields only. The fields in your query filter aren't copied in. Put every field you need in `$set`.
 
