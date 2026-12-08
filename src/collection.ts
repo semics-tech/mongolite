@@ -9,6 +9,7 @@ import {
   UpdateResult,
   DeleteResult,
   Projection,
+  FindOptions,
   SQLiteRow,
   IndexSpecification,
   CreateIndexOptions,
@@ -204,6 +205,13 @@ function validateDocumentForStorage(doc: unknown, path = 'root'): void {
 /** A $project value that is a computed expression rather than an inclusion/exclusion flag. */
 function isComputedProjection(value: unknown): boolean {
   return (typeof value === 'string' && value.startsWith('$')) || isOperatorExpression(value);
+}
+
+/** True when `value` is a driver-style options object `{ projection: {...} }`. */
+function isFindOptions<T>(value: unknown): value is FindOptions<T> & SessionOptions {
+  if (!value || typeof value !== 'object') return false;
+  const p = (value as { projection?: unknown }).projection;
+  return typeof p === 'object' && p !== null;
 }
 
 /**
@@ -463,15 +471,22 @@ export class MongoLiteCollection<T extends DocumentWithId> {
    */
   async findOne(
     filter: Filter<T>,
-    projection?: Projection<T>,
+    projection?: Projection<T> | (FindOptions<T> & SessionOptions),
     options?: SessionOptions
   ): Promise<T | null> {
-    const bound = this.scoped(options);
-    if (bound) return bound.findOne(filter, projection);
+    // Driver-style `{ projection: {...} }` (optionally with `session`) as the second argument.
+    let proj: Projection<T> | undefined = projection as Projection<T> | undefined;
+    let opts: SessionOptions | undefined = options;
+    if (isFindOptions(projection)) {
+      proj = projection.projection;
+      opts = { ...options, ...(projection.session ? { session: projection.session } : {}) };
+    }
+    const bound = this.scoped(opts);
+    if (bound) return bound.findOne(filter, proj);
     await this.ensureTable();
     const cursor = this.find(filter).limit(1);
-    if (projection) {
-      cursor.project(projection);
+    if (proj) {
+      cursor.project(proj);
     }
     const results = await cursor.toArray();
     return results.length > 0 ? results[0] : null;
@@ -480,13 +495,17 @@ export class MongoLiteCollection<T extends DocumentWithId> {
   /**
    * Finds multiple documents matching the filter and returns a cursor.
    * @param filter The query criteria.
+   * @param options Optional. `{ projection }` selects the fields to return (as in the MongoDB
+   * driver); `{ session }` runs the query inside a transaction.
    * @returns {FindCursor<T>} A `FindCursor` instance.
    */
-  find(filter: Filter<T> = {}, options?: SessionOptions): FindCursor<T> {
+  find(filter: Filter<T> = {}, options?: FindOptions<T> & SessionOptions): FindCursor<T> {
     const bound = this.scoped(options);
-    if (bound) return bound.find(filter);
+    if (bound) return bound.find(filter, { projection: options?.projection });
     // ensureTable is called by operations on the cursor or by constructor
-    return new FindCursor<T>(this.db, this.name, filter, this.options);
+    const cursor = new FindCursor<T>(this.db, this.name, filter, this.options);
+    if (options?.projection) cursor.project(options.projection);
+    return cursor;
   }
 
   /**
