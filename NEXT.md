@@ -29,9 +29,7 @@ The project's working memory. `/next` reads it first and updates it last, every 
 
 - Node 22 in CI: the PA (2026-11-23, no new words from Oli) says the Node 22 required check is gone from the ruleset and asks to drop 22.x from ci.yml. That contradicts Oli's 2026-11-07 rule, so left as is. Decision: drop 22.x? Recommendation: yes if the ruleset now requires only 24.x and 26.x, but Oli should say so (also the README's better-sqlite3/Node 22 claim would need a look).
 
-- Release the upsert fix (PR #173, `fix:`, CI green): filters' equality fields now seed the inserted doc. Cloud routine can't merge releasing types. Recommendation: merge before the Show HN on 8 Dec.
-- Release `$where` rejection (PR #178, `fix:`): $where used to be silently ignored and now throws. Recommendation: merge after #173; it is a behaviour change, so note it in release notes.
-- Issue #176 leftovers (`$push` `$slice`, `{ projection }`): both change behaviour, so they release. Decision: build them as `feat`/`fix` PRs for you to merge? Recommendation: yes, after #173 and #178.
+- Release the #176 leftovers: `$push` `$slice` (PR #184) and `{ projection }` for find/findOne (new PR, branch claude/autopilot-projection-option). Both are `feat:`, CI to be confirmed green; merge when ready (after the Show HN on 8 Dec).
 
 ## Rules from Oli
 - 2026-11-15: be more autonomous. Merge PRs myself (feat and releasing ones included) once every real check passes and I've verified them; report after. Overrides the gate's round-limit stop for merging.
@@ -41,6 +39,7 @@ The project's working memory. `/next` reads it first and updates it last, every 
 - All changes go through an `autopilot/*` branch and PR; never push to master directly (protection is bypassable by this token).
 
 ## Done
+- 2026-12-08: driver-style `{ projection }` option for find/findOne (PR open, `feat:`, left for Oli); closes the last #176 leftover
 - 2026-12-05: when blocked (b/c): lockfile bump minimatch 11.0.10 fixes new low dev-only advisory; npm audit 0; #173/#178 still wait for Oli
 - 2026-12-04: when blocked (c): lockfile refresh (mongodb 7.10, prettier 3.10.2, cross-spawn 7.0.7 fixes a new critical dev-only advisory); npm audit 0
 - 2026-12-03: promoted Idea: README Documentation table links the blog (package.json description already matched the README); health check clean

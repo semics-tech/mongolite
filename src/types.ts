@@ -50,6 +50,14 @@ export interface DeleteResult {
 }
 
 /**
+ * Options for find and findOne, as in the MongoDB driver.
+ */
+export interface FindOptions<TSchema = DocumentWithId> {
+  /** Field projection to apply. */
+  projection?: Projection<TSchema>;
+}
+
+/**
  * Options for findOneAndUpdate operations.
  */
 export interface FindOneAndUpdateOptions<TSchema = DocumentWithId> {
