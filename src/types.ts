@@ -171,9 +171,9 @@ export interface UpdateOperators<T> {
     [key: string]: number;
   };
   $push?: {
-    [P in keyof T]?: unknown | { $each: unknown[] };
+    [P in keyof T]?: unknown | { $each: unknown[]; $slice?: number };
   } & {
-    [key: string]: unknown | { $each: unknown[] };
+    [key: string]: unknown | { $each: unknown[]; $slice?: number };
   };
   $pull?: {
     [P in keyof T]?: unknown;
@@ -182,9 +182,9 @@ export interface UpdateOperators<T> {
   };
   /** Adds a value to an array field only if the value is not already present. */
   $addToSet?: {
-    [P in keyof T]?: unknown | { $each: unknown[] };
+    [P in keyof T]?: unknown | { $each: unknown[]; $slice?: number };
   } & {
-    [key: string]: unknown | { $each: unknown[] };
+    [key: string]: unknown | { $each: unknown[]; $slice?: number };
   };
   /** Removes the first or last element from an array. Use 1 for last, -1 for first. */
   $pop?: {
