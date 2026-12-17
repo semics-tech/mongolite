@@ -38,6 +38,7 @@ The project's working memory. `/next` reads it first and updates it last, every 
 - All changes go through an `autopilot/*` branch and PR; never push to master directly (protection is bypassable by this token).
 
 ## Done
+- 2026-12-17: when blocked (c): lockfile refresh (typescript-eslint 8.76, eslint 10.17, bson 7.4, mongodb 7.10.1, prettier 3.10.3, tsx); npm audit 0; #184/#186 still wait for Oli
 - 2026-12-09: when blocked (a): override mongodb ^7.10 under mongodb-memory-server-core fixes 3 critical dev-only advisories; npm audit 0
 - 2026-12-05: when blocked (b/c): lockfile bump minimatch 11.0.10 fixes new low dev-only advisory; npm audit 0; #173/#178 still wait for Oli
 - 2026-12-04: when blocked (c): lockfile refresh (mongodb 7.10, prettier 3.10.2, cross-spawn 7.0.7 fixes a new critical dev-only advisory); npm audit 0
@@ -47,8 +48,3 @@ The project's working memory. `/next` reads it first and updates it last, every 
 - 2026-11-29: when blocked (e): pruned Done to 10 entries; health check clean (master CI green, no PRs or issues)
 - 2026-11-28: when blocked (c): refreshed lockfile (eslint 10.16, typescript-eslint 8.74, mongodb-memory-server 11.4, @types/node, prettier config); health check clean
 - 2026-11-27: when blocked (e): re-checked the overrides (still needed, noted in Monitor); health check clean
-- 2026-11-26: when blocked (a): added tests for db.ts wrapper helpers (getDbInstance, prepare, begin/commit/rollback)
-- 2026-11-25: when blocked (a): added unit tests for cli/format.ts rendering helpers (was 83% line coverage)
-- 2026-11-24: when blocked (a): added direct unit tests for aggregation.ts expressions (was 60% line coverage)
-- 2026-11-23: README and API.md now describe Cloudflare transactions (undo log) as in 1.7.0 instead of 'throws'
-- 2026-11-23: when blocked (a): added direct unit tests for queryOperators.ts (was 62% line coverage)
