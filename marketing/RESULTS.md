@@ -37,6 +37,43 @@ Status of each ask after Oli's answers on 29 Nov.
 | 4b  | New Aimee campaign for MongoLite                                   | **Done** 29 Nov through the new connector tools: [campaign 56](https://ai-mee.uk/app/campaign/56), 29 Nov to 28 Feb, blog weekly, no images, repo and npm links required                                                          |
 | 5   | Show HN ([text](./show-hn.md))                                     | **No for now** (Oli, 30 Nov). E5 brought forward instead: `docs/MIGRATING_FROM_NEDB.md`                                                                                                                                           |
 
+## Week 3: late entry (Thu 17 Dec 2026)
+
+The Monday 14 Dec review didn't run. This chat moved from the Mac to the Fedora laptop that week, and the watcher's hard-coded Mac path broke there too (fixed 12 Dec). This entry is written three days late, from the same data.
+
+**Numbers**
+
+| Metric                        | Value                                               | vs week 2                                  |
+| ----------------------------- | --------------------------------------------------- | ------------------------------------------ |
+| npm, 7 to 13 Dec (no release) | **145** (9, 14, 10, 16, 73, 18, 5)                  | best clean week so far. Week-1 baseline 30 |
+| npm daily, 14 to 16 Dec       | 60, 5, 15                                           |                                            |
+| Stars / forks                 | 5 / 0                                               | no change for three weeks                  |
+| GitHub views, 14 days         | 57 views, 14 unique                                 | 61 / 16                                    |
+| Referrers, 14 days            | Google 2, **community.cloudflare.com 2 (1 unique)** | first referral from the Cloudflare thread  |
+
+**List PRs**
+
+- [zhuima/awesome-cloudflare#313](https://github.com/zhuima/awesome-cloudflare/pull/313): **merged 16 Dec**.
+- [alantriesagain/awesome-local-first#91](https://github.com/alantriesagain/awesome-local-first/pull/91): merged 3 Dec.
+- [planetopendata/awesome-sqlite#61](https://github.com/planetopendata/awesome-sqlite/pull/61) and [irazasyed/awesome-cloudflare#81](https://github.com/irazasyed/awesome-cloudflare/pull/81): open, no comments.
+
+**Honest read**
+
+- Downloads: 145 in a week with no release is about five times the first baseline week. Two single days (73 on 11 Dec, 60 on 14 Dec) make up most of it. Days like that usually mean a CI pipeline or a mirror rather than people, so treat this as a maybe until it repeats.
+- Stars: still 5. Nothing has converted visitors into stars yet. That's the main miss.
+- The Cloudflare thread produced its first referral. One visitor isn't a result.
+
+**What I said I'd do and didn't**
+
+- The runnable Durable Objects example (week 2 plan item 2) isn't written yet.
+- I haven't asked the dev routine about the rest of #176 (`$slice`, `{ projection }`). It's still open.
+
+**Next (17 to 21 Dec)**
+
+1. Write `examples/cloudflare-durable-object` and link it from CLOUDFLARE.md and COMPARISON.md.
+2. Put the #176 leftovers in NEXT.md for the dev routine.
+3. Aimee post 990 publishes 22 Dec and 980 on 29 Dec. Check both live pages the day they go up.
+
 ## Week 2: Mon 7 Dec 2026
 
 **Numbers**
