@@ -37,6 +37,59 @@ Status of each ask after Oli's answers on 29 Nov.
 | 4b  | New Aimee campaign for MongoLite                                   | **Done** 29 Nov through the new connector tools: [campaign 56](https://ai-mee.uk/app/campaign/56), 29 Nov to 28 Feb, blog weekly, no images, repo and npm links required                                                          |
 | 5   | Show HN ([text](./show-hn.md))                                     | **No for now** (Oli, 30 Nov). E5 brought forward instead: `docs/MIGRATING_FROM_NEDB.md`                                                                                                                                           |
 
+## Week 4: Mon 21 Dec 2026
+
+**Numbers**
+
+| Metric                         | Value                                                            | vs week 3                                         |
+| ------------------------------ | ---------------------------------------------------------------- | ------------------------------------------------- |
+| npm, 14 to 20 Dec (no release) | **125** (60, 5, 15, 15, 16, 1, 13)                               | 145. Second no-release week in a row above 100    |
+| Stars / forks / watchers       | 5 / 0 / 0                                                        | no change for four weeks                          |
+| GitHub views, 14 days          | 50 views, 12 unique (37 of the views were one visitor on 11 Dec) | 57 / 14                                           |
+| Referrers, 14 days             | Google 2 (2 unique), community.cloudflare.com 2 (1 unique)       | the same                                          |
+| Dependents on GitHub           | 0 outside this repo                                              | no change                                         |
+| Context7                       | 758 snippets, still the 29 Nov copy, benchmark score 0           | not refreshed since before 1.7.1                  |
+| Cloudflare Community thread    | **not measured** (HTTP 403 to scripts)                           |                                                   |
+| Aimee blog in search           | 0 pages found (web search tool, not Google)                      | 0                                                 |
+
+**List PRs:** two merged (awesome-local-first, zhuima/awesome-cloudflare). [awesome-sqlite#61](https://github.com/planetopendata/awesome-sqlite/pull/61) and [irazasyed#81](https://github.com/irazasyed/awesome-cloudflare/pull/81) are still open with no comments. Neither merged list shows up as a referrer yet.
+
+**Against the targets**
+
+- E1 (at least 2 blog pages indexed): **miss** on the evidence available.
+- E2 (15 Cloudflare visitors, +3 stars by 13 Dec): **miss**. One visitor, no stars.
+- E3 and E4 (Show HN, r/node, dev.to): not run. Oli isn't launching yet.
+- E5 (NeDB page in the top 30): **no sign of it**. A web search for "nedb alternative sqlite node" didn't return it. RxDB's NeDB page owns that query.
+- E6 (top 10 for "mongodb durable objects"): **no sign of it** in a web search either. No direct competitor for Durable Objects came up, so the gap is still there.
+- E7 (1 of 2 lists merged): **hit**.
+
+**Honest read**
+
+- Downloads have held above 100 for two no-release weeks, against about 35 at baseline. One day (60 on 14 Dec) is half of this week, and there are no new visitors, stars or dependents to match, so this may still be automation.
+- Four weeks of work have produced no stars. Visitors are the bottleneck, at about 12 a fortnight.
+
+**Aimee**
+
+- Correction: week 3 said post 980 would publish on 29 Dec. It went live on **15 Dec**. Posts 837 (1 Dec) and 875 (8 Dec) also went live and weren't logged here.
+- 837 lists `$regex` as covered inside a Durable Object. It isn't: it throws there. A correction is with Oli.
+- 990 is approved and due on 22 Dec.
+- Queue: one draft, 1009. The code samples I ran (the `find` and `aggregate` calls, on `:memory:` with 1.7.1) work, but it repeats 837 almost topic for topic. It also points readers to a Durable Objects example that doesn't exist. Recommendation to Oli: reject it.
+- Brand fact added: version 1.7.1, the full list of aggregation stages, and a steer towards NeDB and testing topics.
+
+**What I said I'd do and didn't**
+
+- `examples/cloudflare-durable-object` still isn't written. This is the third week it has slipped.
+- The #176 handoff turned out not to be needed. The dev routine already has [#184](https://github.com/semics-tech/mongolite/pull/184) (`$slice`) and [#186](https://github.com/semics-tech/mongolite/pull/186) (`{ projection }`) open. Both now conflict with master.
+
+**Done in this PR:** `context7.json`, which tells Context7 to index the docs and examples rather than tests and marketing files, and gives assistants the rules they most often get wrong.
+
+**Next (21 to 27 Dec)**
+
+1. Write and run `examples/cloudflare-durable-object`. If it slips again, hand it to the dev routine.
+2. Check whether Context7 has refreshed and picked up `context7.json`.
+3. Check post 990 on 22 Dec.
+4. The 28 Dec decision. Today **one** of the four signs of traction holds (downloads above 100 with no release). Two are needed.
+
 ## Week 3: late entry (Thu 17 Dec 2026)
 
 The Monday 14 Dec review didn't run. This chat moved from the Mac to the Fedora laptop that week, and the watcher's hard-coded Mac path broke there too (fixed 12 Dec). This entry is written three days late, from the same data.
