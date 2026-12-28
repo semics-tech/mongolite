@@ -133,6 +133,8 @@ Compare against the baseline above. **Signs of traction** (any two):
 
 If two or more hold, keep going: more Reddit, newsletters, the `MongoClient` shim and the test-double pitch. If none move after HN, Reddit and the Cloudflare post, the general pitch isn't pulling. Then either narrow to Durable Objects only, or treat MongoLite as a tool for Oli's own projects and stop spending marketing time on it. RESULTS.md will say which.
 
+**Outcome (28 Dec 2026):** none of the four signs held that week, and at most one held in any week. Narrowed to the Durable Objects pitch and AI visibility, with a final check on 25 Jan 2027. See [RESULTS.md](./RESULTS.md).
+
 ## 6. How Aimee fits in
 
 - Aimee writes the MongoLite **blog** fortnightly (the only channel enabled). Its "MongoLite Always-On Campaign" **ends 3 Dec 2026**. Running out of campaign may stop new drafts. Starting another campaign is an Aimee app setting, so it's Oli's to do (this chat doesn't change account settings).
