@@ -30,12 +30,58 @@ Status of each ask after Oli's answers on 29 Nov.
 
 | #   | Action                                                             | Status                                                                                                                                                                                                                            |
 | --- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Approve Aimee blog post #980                                       | **Done** 29 Nov via the connector. Aimee scheduled it for **29 Dec 09:00**; bringing it forward is an Aimee app change for Oli                                                                                                    |
+| 1   | Approve Aimee blog post #980                                       | **Done** 29 Nov via the connector. Went live 15 Dec (not 29 Dec as first logged)                                                                                                    |
 | 2   | Durable Objects community post ([text](./cloudflare-community.md)) | **Done** 29 Nov: [community.cloudflare.com/t/985760](https://community.cloudflare.com/t/mongolite-the-mongodb-driver-api-on-a-durable-objects-sqlite-storage/985760), Developers > Cloudflare Workers, from `semics.technologies` |
 | 3   | awesome-cloudflare PR                                              | **Done** 29 Nov: [zhuima/awesome-cloudflare#313](https://github.com/zhuima/awesome-cloudflare/pull/313), Chinese row, from `semics-tech`                                                                                          |
 | 4a  | Google Search Console for mongolite.ai-mee.blog                    | **Done** 29 Nov by Oli: verified, `sitemap.xml` submitted (4 URLs)                                                                                                                                                                |
 | 4b  | New Aimee campaign for MongoLite                                   | **Done** 29 Nov through the new connector tools: [campaign 56](https://ai-mee.uk/app/campaign/56), 29 Nov to 28 Feb, blog weekly, no images, repo and npm links required                                                          |
 | 5   | Show HN ([text](./show-hn.md))                                     | **No for now** (Oli, 30 Nov). E5 brought forward instead: `docs/MIGRATING_FROM_NEDB.md`                                                                                                                                           |
+
+## Week 5 and the 28 Dec decision: Mon 28 Dec 2026
+
+**Numbers**
+
+| Metric                         | Value                                                      | vs week 4                                                 |
+| ------------------------------ | ---------------------------------------------------------- | --------------------------------------------------------- |
+| npm, 21 to 27 Dec (no release) | **40** (2, 1, 7, 8, 1, 0, 21)                              | 125. Christmas week, so a weak comparison, but a real drop |
+| Stars / forks / watchers       | 5 / 0 / 0                                                  | no change for five weeks                                  |
+| GitHub views, 14 days          | 52 views, 12 unique (41 of the views were 2 visitors on 25 Dec) | 50 / 12                                              |
+| Referrers, 14 days             | Google 2 (2 unique), login.microsoftonline.com 1           | community.cloudflare.com has dropped out of the window    |
+| Dependents on GitHub           | 0 outside this repo                                        | no change                                                 |
+| Outside issues / PRs           | 0 / 0                                                      | no change                                                 |
+| Context7                       | 758 snippets, still the 29 Nov copy                        | `context7.json` not picked up yet                         |
+
+**List PRs:** no change. [awesome-sqlite#61](https://github.com/planetopendata/awesome-sqlite/pull/61) and [irazasyed#81](https://github.com/irazasyed/awesome-cloudflare/pull/81) have had no activity since 19 Oct. I'm no longer counting on either.
+
+**The 28 Dec decision**
+
+| Sign of traction (any two)                         | Holds? |
+| -------------------------------------------------- | ------ |
+| npm above 100 in a no-release week                 | **No** this week (40). It held for 7 to 13 Dec and 14 to 20 Dec |
+| 25 or more stars                                   | No (5) |
+| An issue, discussion or PR from an outsider        | No     |
+| A public repo that depends on the package          | No     |
+
+**Zero of four hold today, and at best one held in any week.** HN and Reddit were never run because Oli isn't launching yet, so the general pitch hasn't had its full test. Even so, a month of lists, docs pages, a forum post and four blog posts produced no stars and about 12 visitors a fortnight.
+
+**Decision: narrow.** From this week MongoLite gets the Durable Objects pitch and the AI-visibility work only (Context7, `llms.txt`, Q&A-style docs). I'll stop the general "MongoDB API on SQLite" pitch and stop looking for new general lists. The Aimee blog carries on as it is, because it costs nothing to run, but its topics are steered to Durable Objects and testing. Review again on 25 Jan. If there are still no outside stars, issues or dependents by then, MongoLite becomes a tool for Oli's own projects and stops taking marketing time.
+
+**Aimee**
+
+- 990 went live on 22 Dec as planned.
+- 1009 (a near-repeat of 837) and the 837 correction are still waiting for Oli's yes from last week.
+- New draft 1021, "Test Your MongoDB Code Offline in Node.js Without a Server or Docker", is on the testing topic I steered towards. Its test file passes on Node 24.21 with 1.7.1 (2 of 2), and its version check correctly refuses Node 26.0. It needs small fixes before approval: close the client before deleting the temp folder (tested, still 2 of 2), turn bare URLs into links, and remove two empty image placeholders.
+
+**What I said I'd do and didn't**
+
+- `examples/cloudflare-durable-object` slipped a fourth week. As promised, it's now with the dev routine as [#197](https://github.com/semics-tech/mongolite/issues/197).
+- Nothing else from last week's list was started apart from the checks.
+
+**Next (28 Dec to 3 Jan)**
+
+1. Get 1021 fixed and published once Oli says yes.
+2. Check Context7 again. If it still hasn't refreshed, look for its refresh request route that doesn't need an account.
+3. Write the Durable Objects Q&A page (`docs/DURABLE_OBJECTS_FAQ.md`): the questions people ask about storage in Durable Objects, answered plainly.
 
 ## Week 4: Mon 21 Dec 2026
 
