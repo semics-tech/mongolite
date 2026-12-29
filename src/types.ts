@@ -55,6 +55,12 @@ export interface DeleteResult {
 export interface FindOptions<TSchema = DocumentWithId> {
   /** Field projection to apply. */
   projection?: Projection<TSchema>;
+  /** Sort order. */
+  sort?: SortCriteria<TSchema>;
+  /** Number of matching documents to skip. */
+  skip?: number;
+  /** Maximum number of documents to return (ignored by findOne). */
+  limit?: number;
 }
 
 /**

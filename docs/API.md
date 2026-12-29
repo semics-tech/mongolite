@@ -94,7 +94,7 @@ Inserts multiple documents in a single operation.
 
 ### `async findOne(filter, projection?): Promise<T | null>`
 
-Finds a single document matching the filter. Returns `null` if not found. The second argument is a projection object, or driver-style options `{ projection, session }`.
+Finds a single document matching the filter. Returns `null` if not found. The second argument is a projection object, or driver-style options `{ projection, sort, skip, session }`.
 
 ### `find(filter, options?): FindCursor<T>`
 

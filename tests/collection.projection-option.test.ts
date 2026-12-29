@@ -56,4 +56,29 @@ describe('driver-style { projection } option', () => {
       });
     });
   });
+
+  it('findOne does not treat { sort } as a projection', async () => {
+    const asc = await col.findOne({}, { sort: { age: 1 } });
+    assert.deepStrictEqual(asc, { _id: '1', name: 'A', age: 1 });
+    const desc = await col.findOne({}, { sort: { age: -1 }, projection: { name: 1, _id: 0 } });
+    assert.deepStrictEqual(desc, { name: 'B' });
+  });
+
+  it('find and findOne honour skip and limit options', async () => {
+    const docs = await col.find({}, { sort: { age: 1 }, skip: 1 }).toArray();
+    assert.deepStrictEqual(
+      docs.map((d) => d._id),
+      ['2']
+    );
+    assert.strictEqual((await col.find({}, { limit: 1 }).toArray()).length, 1);
+    const one = await col.findOne({}, { sort: { age: 1 }, skip: 1 });
+    assert.strictEqual(one?._id, '2');
+  });
+
+  it('sort option works inside a session', async () => {
+    await client.withSession(async (session) => {
+      const one = await col.findOne({}, { sort: { age: -1 }, session });
+      assert.strictEqual(one?._id, '2');
+    });
+  });
 });

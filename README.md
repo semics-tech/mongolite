@@ -299,7 +299,7 @@ export class MyDurableObject extends DurableObject {
 }
 ```
 
-> See [docs/CLOUDFLARE.md](./docs/CLOUDFLARE.md) for the full guide, supported operations, and limitations.
+> See [docs/CLOUDFLARE.md](./docs/CLOUDFLARE.md) for the full guide, supported operations, and limitations, or run the [example Worker](./examples/cloudflare-durable-object).
 
 ## Syncing to MongoDB
 

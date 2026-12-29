@@ -207,11 +207,34 @@ function isComputedProjection(value: unknown): boolean {
   return (typeof value === 'string' && value.startsWith('$')) || isOperatorExpression(value);
 }
 
-/** True when `value` is a driver-style options object `{ projection: {...} }`. */
+/**
+ * True when `value` is a driver-style options object (`{ projection, sort, session, ... }`)
+ * rather than a bare projection. Projection values are 0/1/boolean or `$` expressions, so an
+ * object value under `projection`, `sort` or `session` can only be an option.
+ */
 function isFindOptions<T>(value: unknown): value is FindOptions<T> & SessionOptions {
   if (!value || typeof value !== 'object') return false;
-  const p = (value as { projection?: unknown }).projection;
-  return typeof p === 'object' && p !== null;
+  const o = value as Record<string, unknown>;
+  const isObj = (v: unknown) => typeof v === 'object' && v !== null;
+  return (
+    (isObj(o.projection) && !isOperatorExpression(o.projection)) ||
+    (isObj(o.sort) && !isOperatorExpression(o.sort)) ||
+    isObj(o.session)
+  );
+}
+
+/** Applies `{ projection, sort, skip, limit }` options to a cursor. */
+function applyFindOptions<T extends DocumentWithId>(
+  cursor: FindCursor<T>,
+  o: FindOptions<T> | undefined,
+  ignoreLimit = false
+): FindCursor<T> {
+  if (!o) return cursor;
+  if (o.projection) cursor.project(o.projection);
+  if (o.sort) cursor.sort(o.sort);
+  if (typeof o.skip === 'number') cursor.skip(o.skip);
+  if (!ignoreLimit && typeof o.limit === 'number') cursor.limit(o.limit);
+  return cursor;
 }
 
 /**
@@ -474,20 +497,20 @@ export class MongoLiteCollection<T extends DocumentWithId> {
     projection?: Projection<T> | (FindOptions<T> & SessionOptions),
     options?: SessionOptions
   ): Promise<T | null> {
-    // Driver-style `{ projection: {...} }` (optionally with `session`) as the second argument.
-    let proj: Projection<T> | undefined = projection as Projection<T> | undefined;
+    // Driver-style `{ projection, sort, skip, session }` as the second argument.
+    let findOpts: FindOptions<T> = {};
     let opts: SessionOptions | undefined = options;
-    if (isFindOptions(projection)) {
-      proj = projection.projection;
-      opts = { ...options, ...(projection.session ? { session: projection.session } : {}) };
+    if (isFindOptions<T>(projection)) {
+      const { session, ...rest } = projection;
+      findOpts = rest;
+      opts = { ...options, ...(session ? { session } : {}) };
+    } else if (projection) {
+      findOpts = { projection: projection as Projection<T> };
     }
     const bound = this.scoped(opts);
-    if (bound) return bound.findOne(filter, proj);
+    if (bound) return bound.findOne(filter, findOpts);
     await this.ensureTable();
-    const cursor = this.find(filter).limit(1);
-    if (proj) {
-      cursor.project(proj);
-    }
+    const cursor = applyFindOptions(this.find(filter), findOpts, true).limit(1);
     const results = await cursor.toArray();
     return results.length > 0 ? results[0] : null;
   }
@@ -495,17 +518,16 @@ export class MongoLiteCollection<T extends DocumentWithId> {
   /**
    * Finds multiple documents matching the filter and returns a cursor.
    * @param filter The query criteria.
-   * @param options Optional. `{ projection }` selects the fields to return (as in the MongoDB
-   * driver); `{ session }` runs the query inside a transaction.
+   * @param options Optional. `{ projection, sort, skip, limit }` as in the MongoDB driver;
+   * `{ session }` runs the query inside a transaction.
    * @returns {FindCursor<T>} A `FindCursor` instance.
    */
   find(filter: Filter<T> = {}, options?: FindOptions<T> & SessionOptions): FindCursor<T> {
     const bound = this.scoped(options);
-    if (bound) return bound.find(filter, { projection: options?.projection });
+    if (bound) return bound.find(filter, options && { ...options, session: undefined });
     // ensureTable is called by operations on the cursor or by constructor
     const cursor = new FindCursor<T>(this.db, this.name, filter, this.options);
-    if (options?.projection) cursor.project(options.projection);
-    return cursor;
+    return applyFindOptions(cursor, options);
   }
 
   /**
