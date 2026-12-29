@@ -20,7 +20,6 @@ The project's working memory. `/next` reads it first and updates it last, every 
 ## Ideas
 - From marketing (STRATEGY.md), for the dev routine to weigh:
   - Set the repo's homepage field to the blog (needs Oli; repo settings). README now links the blog (2026-12-03).
-  - A runnable `examples/cloudflare-durable-object/` (wrangler.toml plus a worker). Durable Objects is the niche with almost no competition.
   - A `MongoClient`-compatible shim (`new MongoClient(uri).db(name).collection(x)`) so `':memory:'` can stand in for mongodb-memory-server (2.86M downloads a week) in unit tests. Marketing will only pitch the test-double angle once this exists.
 
 ## Waiting on Oli
@@ -30,6 +29,8 @@ The project's working memory. `/next` reads it first and updates it last, every 
 
 - Release PR #184 (`feat`: `$push` with `$slice`) and PR #186 (`feat`: `{ projection }` option for find/findOne). CI green, both unmerged under the release limit. They finish issue #176. Recommendation: merge both.
 
+- Dependabot #196 (bson 8 and mongodb 8, production deps): CI green but left open. bson 8 rejects bson 7 ObjectIds, which breaks users on mongodb 7 (peer `>=6`) and needs a breaking release. Decision: hold, or ignore the major in dependabot.yml? Recommendation: hold.
+
 ## Rules from Oli
 - 2026-11-15: be more autonomous. Merge PRs myself (feat and releasing ones included) once every real check passes and I've verified them; report after. Overrides the gate's round-limit stop for merging.
 - 2026-11-07: every PR body needs filled-in `## Testing`, `## Risk` and `## How to revert` sections. Testing shows the commands you ran and their results, not just "tests pass". Before opening a PR, re-read the whole diff as if someone else wrote it. Keep PRs small. If the gate's reviews ask for changes three times, stop, say why in Waiting on Oli and leave the PR open.
@@ -38,6 +39,7 @@ The project's working memory. `/next` reads it first and updates it last, every 
 - All changes go through an `autopilot/*` branch and PR; never push to master directly (protection is bypassable by this token).
 
 ## Done
+- 2026-12-29: runnable `examples/cloudflare-durable-object/` (issue #197), linked from README and docs/CLOUDFLARE.md; not run under `wrangler dev` here, typechecked only
 - 2026-12-27: when blocked (c): lockfile refresh (typescript-eslint 8.77, mongodb-memory-server 12.1); npm audit 0; #184/#186 still wait for Oli
 - 2026-12-17: when blocked (c): lockfile refresh (typescript-eslint 8.76, eslint 10.17, bson 7.4, mongodb 7.10.1, prettier 3.10.3, tsx); npm audit 0; #184/#186 still wait for Oli
 - 2026-12-09: when blocked (a): override mongodb ^7.10 under mongodb-memory-server-core fixes 3 critical dev-only advisories; npm audit 0
@@ -47,4 +49,3 @@ The project's working memory. `/next` reads it first and updates it last, every 
 - 2026-12-02: when blocked (e): NEXT.md tidied; #173 and #178 listed as single decisions in Waiting on Oli; health check clean
 - 2026-11-30: upsert now seeds from filter equality fields and applies $inc/$setOnInsert etc. (PR open, parity scenarios added)
 - 2026-11-29: when blocked (e): pruned Done to 10 entries; health check clean (master CI green, no PRs or issues)
-- 2026-11-28: when blocked (c): refreshed lockfile (eslint 10.16, typescript-eslint 8.74, mongodb-memory-server 11.4, @types/node, prettier config); health check clean
