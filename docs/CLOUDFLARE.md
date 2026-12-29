@@ -27,6 +27,8 @@ MongoLite interface so you can use the same MongoDB-like API you already know.
 }
 ```
 
+A runnable Worker plus Durable Object is in [examples/cloudflare-durable-object](../examples/cloudflare-durable-object) (`npm install && npx wrangler dev`).
+
 ## Installation
 
 ```bash

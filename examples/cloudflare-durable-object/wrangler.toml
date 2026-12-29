@@ -1,0 +1,13 @@
+name = "mongolite-durable-object-example"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+# MongoLite's Cloudflare entry point re-exports ChangeStream, which needs Node's `events`.
+compatibility_flags = ["nodejs_compat"]
+
+[[durable_objects.bindings]]
+name = "NOTES"
+class_name = "NotesDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["NotesDO"]
