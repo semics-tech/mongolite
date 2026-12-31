@@ -200,9 +200,11 @@ Returned by `collection.find()`. Supports chaining before execution.
 
 Fetches all matching documents into an array.
 
-### `async next(): Promise<T | null>`
+### `async first(): Promise<T | null>`
 
-Returns the next document, or `null` when exhausted.
+Returns the first matching document, or `null` when nothing matches. Combine with `sort()`, `skip()` and `project()`.
+
+> **Not implemented yet:** `next()`, `hasNext()` and `for await` iteration. To page through a large collection, use `sort({ _id: 1 }).skip(offset).limit(n).toArray()`.
 
 ### `limit(count: number): FindCursor<T>`
 
