@@ -151,6 +151,8 @@ export class FindCursor<T extends DocumentWithId> {
   private skipCount: number | null = null;
   private sortCriteria: SortCriteria<T> | null = null;
   private projectionFields: Projection<T> | null = null;
+  private buffer: T[] | null = null;
+  private bufferIndex = 0;
 
   constructor(
     private db: IDatabaseAdapter,
@@ -947,6 +949,50 @@ export class FindCursor<T extends DocumentWithId> {
       const doc = { _id: row._id, ...restoredData } as T;
       return this.applyProjection(doc);
     });
+  }
+
+  /**
+   * Loads the result set the first time iteration starts. Later calls to
+   * `limit`, `skip`, `sort` or `project` do not affect a cursor that has
+   * begun iterating.
+   */
+  private async ensureBuffer(): Promise<T[]> {
+    if (this.buffer === null) {
+      this.buffer = await this.toArray();
+    }
+    return this.buffer;
+  }
+
+  /**
+   * Returns the next document, or `null` when the cursor is exhausted
+   * (matching the MongoDB driver). The result set is read on the first call.
+   */
+  public async next(): Promise<T | null> {
+    const buffer = await this.ensureBuffer();
+    if (this.bufferIndex >= buffer.length) {
+      return null;
+    }
+    return buffer[this.bufferIndex++];
+  }
+
+  /**
+   * Resolves to `true` when `next()` would return a document.
+   */
+  public async hasNext(): Promise<boolean> {
+    const buffer = await this.ensureBuffer();
+    return this.bufferIndex < buffer.length;
+  }
+
+  /**
+   * Supports `for await (const doc of cursor)`. Continues from the cursor's
+   * current position, so documents already taken with `next()` are skipped.
+   */
+  public async *[Symbol.asyncIterator](): AsyncGenerator<T, void, undefined> {
+    let doc = await this.next();
+    while (doc !== null) {
+      yield doc;
+      doc = await this.next();
+    }
   }
 
   /**
