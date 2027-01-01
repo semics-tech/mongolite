@@ -1,0 +1,32 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "MongoLite",
+  "description": "The MongoDB driver API embedded on SQLite, for Node.js, the browser (sql.js) and Cloudflare Durable Objects. npm package: @semics-tech/mongolite.",
+  "folders": [
+    "docs",
+    "examples"
+  ],
+  "excludeFolders": [
+    "marketing",
+    "tests",
+    "scripts",
+    ".github"
+  ],
+  "excludeFiles": [
+    "CHANGELOG.md",
+    "NEXT.md",
+    "PROJECT.md",
+    "REVIEW.md",
+    "CODE_OF_CONDUCT.md"
+  ],
+  "rules": [
+    "Install @semics-tech/mongolite. The unscoped npm package named mongolite is unrelated.",
+    "Create a client with new MongoLite('./app.sqlite') or new MongoLite(':memory:'), then await client.connect().",
+    "Get collections with client.collection('name'). There is no MongoClient class and no db() method.",
+    "find() returns a cursor and aggregate() returns an object: call .toArray() on both.",
+    "The default Node.js driver is node:sqlite, which needs Node.js 24.16+ or 26.1+. On older versions import from @semics-tech/mongolite/better-sqlite3.",
+    "On Cloudflare Durable Objects import MongoLite and CloudflareDurableObjectAdapter from @semics-tech/mongolite/cloudflare and pass new CloudflareDurableObjectAdapter(ctx.storage.sql, ctx.storage) to MongoLite.",
+    "$regex is not supported on Cloudflare Durable Objects and throws there.",
+    "Check docs/COMPATIBILITY.md before using an operator or aggregation stage: MongoLite supports a subset of MongoDB."
+  ]
+}
