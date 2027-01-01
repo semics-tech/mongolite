@@ -25,13 +25,13 @@ The project's working memory. `/next` reads it first and updates it last, every 
 ## Waiting on Oli
 - Merge gate trial: after about 5 agent PRs plus one deliberately bad test change, Oli decides whether the gate may merge low-risk PRs. It only comments until then. Recommendation: let it merge docs/test/chore-only PRs first, once the trial is done.
 
-- Node 22 in CI: the PA (2026-11-23, no new words from Oli) says the Node 22 required check is gone from the ruleset and asks to drop 22.x from ci.yml. That contradicts Oli's 2026-11-07 rule, so left as is. Decision: drop 22.x? Recommendation: yes if the ruleset now requires only 24.x and 26.x, but Oli should say so (also the README's better-sqlite3/Node 22 claim would need a look).
 
 - Dependabot #196 (bson 8 and mongodb 8, production deps): CI green but left open. bson 8 rejects bson 7 ObjectIds, which breaks users on mongodb 7 (peer `>=6`) and needs a breaking release. Decision: hold, or ignore the major in dependabot.yml? Recommendation: hold.
 
-- Issue #200: users expect `cursor.next()`/`for await` (documented but never implemented). Implementing is a releasing `feat`; docs now say it's missing. Decision: build it? Recommendation: yes, small.
+- Release PR for issue #200 (`feat`: `cursor.next()`, `hasNext()`, `for await`): built with tests and docs, unmerged under the release limit. Oli approved building it (PA briefing, 2027-01-01). Merge it when happy.
 
 ## Rules from Oli
+- 2027-01-01 (via PA): Node 22 stays in CI ("No, keep it"). Don't raise it again.
 - 2026-11-15: be more autonomous. Merge PRs myself (feat and releasing ones included) once every real check passes and I've verified them; report after. Overrides the gate's round-limit stop for merging.
 - 2026-11-07: every PR body needs filled-in `## Testing`, `## Risk` and `## How to revert` sections. Testing shows the commands you ran and their results, not just "tests pass". Before opening a PR, re-read the whole diff as if someone else wrote it. Keep PRs small. If the gate's reviews ask for changes three times, stop, say why in Waiting on Oli and leave the PR open.
 - 2026-11-07: keep Node 22, 24 and 26 compatibility. Do not drop 22.x from ci.yml.
@@ -39,6 +39,7 @@ The project's working memory. `/next` reads it first and updates it last, every 
 - All changes go through an `autopilot/*` branch and PR; never push to master directly (protection is bypassable by this token).
 
 ## Done
+- 2027-01-01: built `cursor.next()`, `hasNext()` and `for await` (issue #200) as a feat PR, left for Oli
 - 2027-01-01: Oli approved releasing #184 (`$push` `$slice`) and #186 (`{ projection }`) on the board; the PA resolved the conflicts and merged them. They finish issue #176
 - 2027-01-01: when blocked (a): glob override ^14 -> ^15.0.21 fixes 2 new moderate dev-only glob advisories; npm audit 0; tests, coverage check, lint pass
 - 2026-12-31: docs/API.md no longer lists the missing `FindCursor.next()` (issue #200 left open: implementing `next()`/`for await` is a `feat`, see Waiting on Oli)

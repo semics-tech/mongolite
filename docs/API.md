@@ -204,7 +204,25 @@ Fetches all matching documents into an array.
 
 Returns the first matching document, or `null` when nothing matches. Combine with `sort()`, `skip()` and `project()`.
 
-> **Not implemented yet:** `next()`, `hasNext()` and `for await` iteration. To page through a large collection, use `sort({ _id: 1 }).skip(offset).limit(n).toArray()`.
+### `async next(): Promise<T | null>`
+
+Returns the next document, or `null` once the cursor is exhausted (as in the MongoDB driver). The matching documents are read on the first call, so apply `sort()`, `skip()`, `limit()` and `project()` before iterating.
+
+### `async hasNext(): Promise<boolean>`
+
+Resolves to `true` when `next()` would return a document.
+
+### `for await (const doc of cursor)`
+
+The cursor is async iterable and continues from its current position.
+
+```typescript
+for await (const doc of collection.find({ active: true }).sort({ _id: 1 })) {
+  console.log(doc._id);
+}
+```
+
+The whole result set is loaded into memory on the first call, so this is a convenience API, not streaming. To page through a very large collection, use `sort({ _id: 1 }).skip(offset).limit(n).toArray()`.
 
 ### `limit(count: number): FindCursor<T>`
 
