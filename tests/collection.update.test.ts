@@ -815,6 +815,27 @@ describe('MongoLiteCollection - Extended Update Operators', () => {
       assert.deepStrictEqual(doc?.tags, ['newTag']);
     });
 
+    it('$push with $each and $slice trims the array', async () => {
+      await collection.updateOne(
+        { _id: '1' },
+        { $push: { numbers: { $each: [1, 2, 3], $slice: -2 } } }
+      );
+      assert.deepStrictEqual((await collection.findOne({ _id: '1' }))?.numbers, [2, 3]);
+      await collection.updateOne(
+        { _id: '1' },
+        { $push: { numbers: { $each: [4, 5], $slice: 3 } } }
+      );
+      assert.deepStrictEqual((await collection.findOne({ _id: '1' }))?.numbers, [2, 3, 4]);
+      await collection.updateOne({ _id: '1' }, { $push: { numbers: { $each: [9], $slice: 0 } } });
+      assert.deepStrictEqual((await collection.findOne({ _id: '1' }))?.numbers, []);
+    });
+
+    it('$push $slice rejects a non-integer', async () => {
+      await assert.rejects(async () =>
+        collection.updateOne({ _id: '1' }, { $push: { numbers: { $each: [1], $slice: 'x' } } })
+      );
+    });
+
     it('should support the $each modifier', async () => {
       await collection.updateOne(
         { _id: '2' },

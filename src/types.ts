@@ -50,6 +50,20 @@ export interface DeleteResult {
 }
 
 /**
+ * Options for find and findOne, as in the MongoDB driver.
+ */
+export interface FindOptions<TSchema = DocumentWithId> {
+  /** Field projection to apply. */
+  projection?: Projection<TSchema>;
+  /** Sort order. */
+  sort?: SortCriteria<TSchema>;
+  /** Number of matching documents to skip. */
+  skip?: number;
+  /** Maximum number of documents to return (ignored by findOne). */
+  limit?: number;
+}
+
+/**
  * Options for findOneAndUpdate operations.
  */
 export interface FindOneAndUpdateOptions<TSchema = DocumentWithId> {
@@ -171,9 +185,9 @@ export interface UpdateOperators<T> {
     [key: string]: number;
   };
   $push?: {
-    [P in keyof T]?: unknown | { $each: unknown[] };
+    [P in keyof T]?: unknown | { $each: unknown[]; $slice?: number };
   } & {
-    [key: string]: unknown | { $each: unknown[] };
+    [key: string]: unknown | { $each: unknown[]; $slice?: number };
   };
   $pull?: {
     [P in keyof T]?: unknown;
@@ -182,9 +196,9 @@ export interface UpdateOperators<T> {
   };
   /** Adds a value to an array field only if the value is not already present. */
   $addToSet?: {
-    [P in keyof T]?: unknown | { $each: unknown[] };
+    [P in keyof T]?: unknown | { $each: unknown[]; $slice?: number };
   } & {
-    [key: string]: unknown | { $each: unknown[] };
+    [key: string]: unknown | { $each: unknown[]; $slice?: number };
   };
   /** Removes the first or last element from an array. Use 1 for last, -1 for first. */
   $pop?: {

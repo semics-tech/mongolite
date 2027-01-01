@@ -1,3 +1,17 @@
+# [1.9.0](https://github.com/semics-tech/mongolite/compare/v1.8.0...v1.9.0) (2027-01-01)
+
+
+### Features
+
+* accept driver-style { projection } option in find and findOne ([#186](https://github.com/semics-tech/mongolite/issues/186)) ([1a6366f](https://github.com/semics-tech/mongolite/commit/1a6366f750a894fc6c2f7f12461efd5ad6bf69d5))
+
+# [1.8.0](https://github.com/semics-tech/mongolite/compare/v1.7.1...v1.8.0) (2027-01-01)
+
+
+### Features
+
+* support $slice with $push $each ([#184](https://github.com/semics-tech/mongolite/issues/184)) ([a7c3724](https://github.com/semics-tech/mongolite/commit/a7c3724f502c39fcba4a0c59d5e574d0a92d8880))
+
 ## [1.7.1](https://github.com/semics-tech/mongolite/compare/v1.7.0...v1.7.1) (2026-12-06)
 
 
