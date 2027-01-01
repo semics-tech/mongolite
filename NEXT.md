@@ -10,7 +10,7 @@ The project's working memory. `/next` reads it first and updates it last, every 
 ## Monitor
 - Cloudflare transactions (1.7.0) not covered by tests: recovery after a real eviction mid-transaction, and concurrent requests during an open transaction.
 - Watch-only merge gate (`autopilot-gate.yml`): it comments on `claude/autopilot-*` PRs and never merges. Merging rules are unchanged. Leave its workflow, script and `REVIEW.md` alone.
-- package.json `overrides` (minimatch ^11, glob ^14, and mongodb ^7.10 under mongodb-memory-server-core, which pins ~7.5.0 with critical advisories) are only for the dev toolchain (c8, eslint). Drop them once c8/test-exclude ship fixed ranges: `npm view test-exclude dependencies` (checked 2026-11-27: test-exclude 8.0.0 still pins glob ^13 / minimatch ^10.2.2; without overrides `npm audit` shows 4 moderate)
+- package.json `overrides` (minimatch ^11, glob ^15, and mongodb ^7.10 under mongodb-memory-server-core, which pins ~7.5.0 with critical advisories) are only for the dev toolchain (c8, eslint). Drop them once c8/test-exclude ship fixed ranges: `npm view test-exclude dependencies` (checked 2026-11-27: test-exclude 8.0.0 still pins glob ^13 / minimatch ^10.2.2; without overrides `npm audit` shows 4 moderate)
 - CI on master: `gh run list --branch master --workflow ci.yml -L 3`
 - Open PRs and their checks: `gh pr list` then `gh pr checks <n>`
 - New issues: `gh issue list --search "created:>YYYY-MM-DD"` (security-audit.yml opens "Security Vulnerability Found in Dependencies" issues)
@@ -41,6 +41,7 @@ The project's working memory. `/next` reads it first and updates it last, every 
 
 ## Done
 - 2027-01-01: built `cursor.next()`, `hasNext()` and `for await` (issue #200) as a feat PR, left for Oli
+- 2027-01-01: when blocked (a): glob override ^14 -> ^15.0.21 fixes 2 new moderate dev-only glob advisories; npm audit 0; tests, coverage check, lint pass
 - 2026-12-31: docs/API.md no longer lists the missing `FindCursor.next()` (issue #200 left open: implementing `next()`/`for await` is a `feat`, see Waiting on Oli)
 - 2026-12-29: runnable `examples/cloudflare-durable-object/` (issue #197), linked from README and docs/CLOUDFLARE.md; not run under `wrangler dev` here, typechecked only
 - 2026-12-27: when blocked (c): lockfile refresh (typescript-eslint 8.77, mongodb-memory-server 12.1); npm audit 0; #184/#186 still wait for Oli
