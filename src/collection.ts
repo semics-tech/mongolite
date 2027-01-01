@@ -605,31 +605,7 @@ export class MongoLiteCollection<T extends DocumentWithId> {
 
         case '$push':
           for (const path in opArgs) {
-            const value = opArgs[path];
-            const currentValue = this.getNestedValue(currentDoc, path);
-
-            if (Array.isArray(currentValue)) {
-              if (typeof value === 'object' && value !== null && '$each' in value) {
-                if (Array.isArray(value.$each)) {
-                  currentValue.push(...value.$each);
-                  modified = true;
-                }
-              } else {
-                currentValue.push(value);
-                modified = true;
-              }
-            } else if (currentValue === undefined) {
-              // If the field doesn't exist, create it as an array
-              if (typeof value === 'object' && value !== null && '$each' in value) {
-                if (Array.isArray(value.$each)) {
-                  this.setNestedValue(currentDoc, path, [...value.$each]);
-                  modified = true;
-                }
-              } else {
-                this.setNestedValue(currentDoc, path, [value]);
-                modified = true;
-              }
-            }
+            if (this.applyPush(currentDoc, path, opArgs[path])) modified = true;
           }
           break;
 
@@ -873,32 +849,10 @@ export class MongoLiteCollection<T extends DocumentWithId> {
             break;
           case '$push':
             for (const path in opArgs) {
-              const value = opArgs[path];
-              const currentValue = this.getNestedValue(currentDoc, path);
-              if (Array.isArray(currentValue)) {
-                if (typeof value === 'object' && value !== null && '$each' in value) {
-                  if (Array.isArray(value.$each)) {
-                    currentValue.push(...value.$each);
-                    modified = true;
-                  }
-                } else {
-                  currentValue.push(value);
-                  modified = true;
-                }
-              } else if (currentValue === undefined) {
-                // If the field doesn't exist, create it as an array
-                if (typeof value === 'object' && value !== null && '$each' in value) {
-                  if (Array.isArray(value.$each)) {
-                    this.setNestedValue(currentDoc, path, [...value.$each]);
-                    modified = true;
-                  }
-                } else {
-                  this.setNestedValue(currentDoc, path, [value]);
-                  modified = true;
-                }
-              }
+              if (this.applyPush(currentDoc, path, opArgs[path])) modified = true;
             }
             break;
+
           case '$pull':
             for (const path in opArgs) {
               const value = opArgs[path];
@@ -1246,6 +1200,37 @@ export class MongoLiteCollection<T extends DocumentWithId> {
     // Prepends '$.' to the path for SQLite JSON functions.
     // 'address.city' becomes '$.address.city'
     return `'$.${path}'`;
+  }
+
+  /**
+   * Apply a $push operand to the array at `path`, creating it if missing.
+   * Supports `{ $each, $slice }`; returns true if the document changed.
+   */
+  private applyPush(doc: any, path: string, value: any): boolean {
+    const isEach = typeof value === 'object' && value !== null && '$each' in value;
+    if (isEach && !Array.isArray(value.$each)) return false;
+    const items: unknown[] = isEach ? value.$each : [value];
+    const current = this.getNestedValue(doc, path);
+    let arr: unknown[];
+    if (Array.isArray(current)) {
+      arr = current;
+      arr.push(...items);
+    } else if (current === undefined) {
+      arr = [...items];
+      this.setNestedValue(doc, path, arr);
+    } else {
+      return false;
+    }
+    if (isEach && '$slice' in value) {
+      const n = value.$slice;
+      if (typeof n !== 'number' || !Number.isInteger(n)) {
+        throw new Error('$push $slice must be an integer');
+      }
+      const kept = n >= 0 ? arr.slice(0, n) : n === 0 ? [] : arr.slice(n);
+      arr.length = 0;
+      arr.push(...kept);
+    }
+    return true;
   }
 
   // Helper for $set, $inc to handle dot notation
