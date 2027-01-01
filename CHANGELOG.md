@@ -1,3 +1,10 @@
+# [1.8.0](https://github.com/semics-tech/mongolite/compare/v1.7.1...v1.8.0) (2027-01-01)
+
+
+### Features
+
+* support $slice with $push $each ([#184](https://github.com/semics-tech/mongolite/issues/184)) ([a7c3724](https://github.com/semics-tech/mongolite/commit/a7c3724f502c39fcba4a0c59d5e574d0a92d8880))
+
 ## [1.7.1](https://github.com/semics-tech/mongolite/compare/v1.7.0...v1.7.1) (2026-12-06)
 
 
