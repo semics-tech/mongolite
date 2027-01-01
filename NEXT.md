@@ -42,6 +42,7 @@ The project's working memory. `/next` reads it first and updates it last, every 
 - 2027-01-01: Oli approved releasing #184 (`$push` `$slice`) and #186 (`{ projection }`) on the board; the PA resolved the conflicts and merged them. They finish issue #176
 - 2027-01-01: when blocked (a): glob override ^14 -> ^15.0.21 fixes 2 new moderate dev-only glob advisories; npm audit 0; tests, coverage check, lint pass
 - 2026-12-31: docs/API.md no longer lists the missing `FindCursor.next()` (issue #200 left open: implementing `next()`/`for await` is a `feat`, see Waiting on Oli)
+- 2026-12-29: `{ projection, sort, skip, limit }` driver-style options for find/findOne (PR #186, `feat:`, left for Oli)
 - 2026-12-29: runnable `examples/cloudflare-durable-object/` (issue #197), linked from README and docs/CLOUDFLARE.md; not run under `wrangler dev` here, typechecked only
 - 2026-12-27: when blocked (c): lockfile refresh (typescript-eslint 8.77, mongodb-memory-server 12.1); npm audit 0; #184/#186 still wait for Oli
 - 2026-12-17: when blocked (c): lockfile refresh (typescript-eslint 8.76, eslint 10.17, bson 7.4, mongodb 7.10.1, prettier 3.10.3, tsx); npm audit 0; #184/#186 still wait for Oli

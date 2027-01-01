@@ -37,7 +37,10 @@ export type { MongoLiteBaseOptions } from './mongo-client.js';
 export { CloudflareDurableObjectAdapter } from './adapters/cloudflare.js';
 export type {
   DurableObjectStorageLike,
-  SqlStorage, SqlStorageCursor, SqlStorageValue } from './adapters/cloudflare.js';
+  SqlStorage,
+  SqlStorageCursor,
+  SqlStorageValue,
+} from './adapters/cloudflare.js';
 
 // Shared types and interfaces
 export type { IDatabaseAdapter } from './db.js';
