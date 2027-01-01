@@ -10,7 +10,7 @@ The project's working memory. `/next` reads it first and updates it last, every 
 ## Monitor
 - Cloudflare transactions (1.7.0) not covered by tests: recovery after a real eviction mid-transaction, and concurrent requests during an open transaction.
 - Watch-only merge gate (`autopilot-gate.yml`): it comments on `claude/autopilot-*` PRs and never merges. Merging rules are unchanged. Leave its workflow, script and `REVIEW.md` alone.
-- package.json `overrides` (minimatch ^11, glob ^14, and mongodb ^7.10 under mongodb-memory-server-core, which pins ~7.5.0 with critical advisories) are only for the dev toolchain (c8, eslint). Drop them once c8/test-exclude ship fixed ranges: `npm view test-exclude dependencies` (checked 2026-11-27: test-exclude 8.0.0 still pins glob ^13 / minimatch ^10.2.2; without overrides `npm audit` shows 4 moderate)
+- package.json `overrides` (minimatch ^11, glob ^15, and mongodb ^7.10 under mongodb-memory-server-core, which pins ~7.5.0 with critical advisories) are only for the dev toolchain (c8, eslint). Drop them once c8/test-exclude ship fixed ranges: `npm view test-exclude dependencies` (checked 2026-11-27: test-exclude 8.0.0 still pins glob ^13 / minimatch ^10.2.2; without overrides `npm audit` shows 4 moderate)
 - CI on master: `gh run list --branch master --workflow ci.yml -L 3`
 - Open PRs and their checks: `gh pr list` then `gh pr checks <n>`
 - New issues: `gh issue list --search "created:>YYYY-MM-DD"` (security-audit.yml opens "Security Vulnerability Found in Dependencies" issues)
@@ -27,9 +27,9 @@ The project's working memory. `/next` reads it first and updates it last, every 
 
 - Node 22 in CI: the PA (2026-11-23, no new words from Oli) says the Node 22 required check is gone from the ruleset and asks to drop 22.x from ci.yml. That contradicts Oli's 2026-11-07 rule, so left as is. Decision: drop 22.x? Recommendation: yes if the ruleset now requires only 24.x and 26.x, but Oli should say so (also the README's better-sqlite3/Node 22 claim would need a look).
 
-- Release PR #184 (`feat`: `$push` with `$slice`) and PR #186 (`feat`: `{ projection }` option for find/findOne). CI green, both unmerged under the release limit. They finish issue #176. Recommendation: merge both.
-
 - Dependabot #196 (bson 8 and mongodb 8, production deps): CI green but left open. bson 8 rejects bson 7 ObjectIds, which breaks users on mongodb 7 (peer `>=6`) and needs a breaking release. Decision: hold, or ignore the major in dependabot.yml? Recommendation: hold.
+
+- Issue #200: users expect `cursor.next()`/`for await` (documented but never implemented). Implementing is a releasing `feat`; docs now say it's missing. Decision: build it? Recommendation: yes, small.
 
 ## Rules from Oli
 - 2026-11-15: be more autonomous. Merge PRs myself (feat and releasing ones included) once every real check passes and I've verified them; report after. Overrides the gate's round-limit stop for merging.
@@ -39,6 +39,9 @@ The project's working memory. `/next` reads it first and updates it last, every 
 - All changes go through an `autopilot/*` branch and PR; never push to master directly (protection is bypassable by this token).
 
 ## Done
+- 2027-01-01: Oli approved releasing #184 (`$push` `$slice`) and #186 (`{ projection }`) on the board; the PA resolved the conflicts and merged them. They finish issue #176
+- 2027-01-01: when blocked (a): glob override ^14 -> ^15.0.21 fixes 2 new moderate dev-only glob advisories; npm audit 0; tests, coverage check, lint pass
+- 2026-12-31: docs/API.md no longer lists the missing `FindCursor.next()` (issue #200 left open: implementing `next()`/`for await` is a `feat`, see Waiting on Oli)
 - 2026-12-29: `{ projection, sort, skip, limit }` driver-style options for find/findOne (PR #186, `feat:`, left for Oli)
 - 2026-12-29: runnable `examples/cloudflare-durable-object/` (issue #197), linked from README and docs/CLOUDFLARE.md; not run under `wrangler dev` here, typechecked only
 - 2026-12-27: when blocked (c): lockfile refresh (typescript-eslint 8.77, mongodb-memory-server 12.1); npm audit 0; #184/#186 still wait for Oli
